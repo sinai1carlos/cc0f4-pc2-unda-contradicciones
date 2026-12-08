@@ -1,0 +1,30 @@
+{
+  "pc5_sin_220": {
+    "descripcion": "Perturbación PC5 (V1): se retira el art. 220 de la vista del corpus.",
+    "cambios": [
+      {
+        "id": "cc_art_220",
+        "presente": false
+      }
+    ]
+  },
+  "pc5_sin_56": {
+    "descripcion": "Perturbación PC5 (V2): se retira el art. 56 de la vista del corpus.",
+    "cambios": [
+      {
+        "id": "cc_art_56",
+        "presente": false
+      }
+    ]
+  },
+  "pc5_1373_no_vigente": {
+    "descripcion": "Perturbación PC5 (V3): el art. 1373 se marca como no vigente (simulado).",
+    "cambios": [
+      {
+        "id": "cc_art_1373",
+        "vigente": false,
+        "nota_vigencia": "Derogación simulada para la PC5 (perturbación declarada, no es la norma real)."
+      }
+    ]
+  }
+}

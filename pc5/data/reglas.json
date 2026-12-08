@@ -1,0 +1,81 @@
+{
+  "descripcion": "Reglas escritas a mano a partir del texto de los artículos (v2_actual). Cada excepción indica la regla que derrota.",
+  "reglas": [
+    {
+      "id": "R2005",
+      "articulo": "cc_art_2005",
+      "si": [
+        "caducidad"
+      ],
+      "entonces": "-se_suspende",
+      "texto": "La caducidad no admite interrupción ni suspensión"
+    },
+    {
+      "id": "E2005_1994_8",
+      "articulo": "cc_art_1994",
+      "si": [
+        "caducidad",
+        "imposible_reclamar_ante_tribunal_peruano"
+      ],
+      "entonces": "se_suspende",
+      "excepcion_de": "R2005",
+      "texto": "salvo el caso previsto en el artículo 1994, inciso 8"
+    },
+    {
+      "id": "R1366_6",
+      "articulo": "cc_art_1366",
+      "si": [
+        "abogado",
+        "bien_objeto_de_juicio_en_que_intervino"
+      ],
+      "entonces": "prohibido_adquirir",
+      "texto": "inciso 6: los abogados, los bienes objeto de un juicio en que intervengan o hayan intervenido"
+    },
+    {
+      "id": "E1369_dacion",
+      "articulo": "cc_art_1369",
+      "si": [
+        "abogado",
+        "bien_objeto_de_juicio_en_que_intervino",
+        "dacion_en_pago"
+      ],
+      "entonces": "-prohibido_adquirir",
+      "excepcion_de": "R1366_6",
+      "texto": "no rigen los incisos 6 y 7 del 1366 en la dación en pago"
+    },
+    {
+      "id": "E1369_copropiedad",
+      "articulo": "cc_art_1369",
+      "si": [
+        "abogado",
+        "bien_objeto_de_juicio_en_que_intervino",
+        "copropiedad"
+      ],
+      "entonces": "-prohibido_adquirir",
+      "excepcion_de": "R1366_6",
+      "texto": "no rigen los incisos 6 y 7 del 1366 en el derecho de copropiedad"
+    },
+    {
+      "id": "R183_5",
+      "articulo": "cc_art_183",
+      "si": [
+        "plazo",
+        "ultimo_dia_inhabil"
+      ],
+      "entonces": "se_traslada_al_dia_habil",
+      "texto": "inc. 5: el plazo que vence en día inhábil vence el primer día hábil siguiente"
+    },
+    {
+      "id": "E2007",
+      "articulo": "cc_art_2007",
+      "si": [
+        "plazo",
+        "ultimo_dia_inhabil",
+        "caducidad"
+      ],
+      "entonces": "-se_traslada_al_dia_habil",
+      "excepcion_de": "R183_5",
+      "texto": "la caducidad se produce transcurrido el último día del plazo, aunque sea inhábil"
+    }
+  ]
+}
