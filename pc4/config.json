@@ -1,0 +1,38 @@
+{
+  "baseline_A": {
+    "descripcion": "Workflow W0 de la PC3 (plan fijo), sin cambios",
+    "etiqueta": "pc3",
+    "commit": "92efaaf",
+    "politica_pc3": "W0_workflow",
+    "protocolo": "v2"
+  },
+  "modelo": {
+    "id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "dispositivo": "cpu",
+    "decoding": "greedy (do_sample=False)",
+    "max_output_tokens": 220
+  },
+  "limites": "pc3/src/pc3_config.py Limits(), sin cambios: max_steps 6, max_tool_calls 4, max_invalid_outputs 2, max_tool_errors 2, no_progress_limit 2, total_deadline_s 300, max_input_tokens 2200, max_total_tokens 16000, max_observation_chars 1400",
+  "herramientas": ["buscar_articulos", "leer_articulo", "computar_vencimiento"],
+  "costo": {
+    "C": "tokens totales del LLM por tarea (entrada + salida); las llamadas a herramientas y la latencia se reportan aparte",
+    "C_ref": 1137,
+    "origen_C_ref": "media de tokens por tarea de W0 en la corrida v2 de la PC3 (14785 tokens / 13 tareas), fijada antes de ejecutar la PC4",
+    "lambda": 0.1,
+    "lambdas_reportados": [0.0, 0.1],
+    "utilidad": "U = S - lambda * (C / C_ref), con S y C medios por tarea"
+  },
+  "intervencion": {
+    "nombre": "contexto adaptativo",
+    "variantes_dev": {
+      "B_rem": "sigue remisiones pendientes de los artículos leídos (profundidad 1, dentro del presupuesto de herramientas)",
+      "B_rem_comp": "B_rem + compacta en la búsqueda los extractos de artículos ya leídos completos"
+    },
+    "regla_seleccion": "en dev, mayor U con lambda 0.1; si empatan, menor C medio; si siguen empatadas, B_rem (cambio más simple)",
+    "seleccionada": null
+  },
+  "particiones": {
+    "dev": "data/tasks_dev.jsonl (6 tareas de la PC3: T02, T04, T06, T07, T08, T11); solo aquí se elige la variante",
+    "test": "data/tasks_test.jsonl (10 tareas nuevas, 3 difíciles: P02, P05, P06); se ejecuta una vez, después de fijar la variante"
+  }
+}
