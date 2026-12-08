@@ -1,0 +1,7 @@
+task_id,categoria,dificil,task_success_A,total_tokens_A,tool_calls_A,latency_ms_A,stop_reason_A,estado_A,citas_A,task_success_B,total_tokens_B,tool_calls_B,latency_ms_B,stop_reason_B,estado_B,citas_B,dS,dC
+T02,ordinaria,0,0,1647,2,66125.8,ABSTAIN,ABSTIENE,,0,1647,2,53691.4,ABSTAIN,ABSTIENE,,0,0
+T04,ordinaria,0,0,1598,3,49450.4,ABSTAIN,ABSTIENE,,0,1448,3,44780.1,ABSTAIN,ABSTIENE,,0,-150
+T06,ordinaria,0,0,697,2,26072.1,ABSTAIN,ABSTIENE,,0,1080,3,34874.6,ABSTAIN,ABSTIENE,,0,383
+T07,ordinaria,0,0,1278,2,43124.5,ABSTAIN,ABSTIENE,,0,1780,3,54569.8,ABSTAIN,ABSTIENE,,0,502
+T08,falla_herramienta,0,1,0,2,2713.7,TOOL_ERROR,,,1,0,2,2603.9,TOOL_ERROR,,,0,0
+T11,abstencion,0,1,1302,1,39728.2,ABSTAIN,ABSTIENE,,1,1302,1,39740.1,ABSTAIN,ABSTIENE,,0,0

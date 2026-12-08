@@ -29,7 +29,8 @@
       "B_rem_comp": "B_rem + compacta en la búsqueda los extractos de artículos ya leídos completos"
     },
     "regla_seleccion": "en dev, mayor U con lambda 0.1; si empatan, menor C medio; si siguen empatadas, B_rem (cambio más simple)",
-    "seleccionada": null
+    "seleccionada": "B_rem_comp",
+    "seleccion_dev": "S igual en las tres configuraciones (2/6); U(0.1): B_rem_comp 0.227, B_rem 0.224, A 0.238. Por la regla declarada se fija B_rem_comp como B. A tiene mayor U en dev; test se ejecuta igual porque la comparación A-B es el experimento"
   },
   "particiones": {
     "dev": "data/tasks_dev.jsonl (6 tareas de la PC3: T02, T04, T06, T07, T08, T11); solo aquí se elige la variante",
