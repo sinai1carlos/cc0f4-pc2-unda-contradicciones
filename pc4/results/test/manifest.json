@@ -1,0 +1,71 @@
+{
+  "fecha_utc": "2026-12-08T19:56:57Z",
+  "protocolo": "v2",
+  "reparacion_formato": true,
+  "run_tag": "v2_qwen2.5-0.5b",
+  "llm": "Qwen/Qwen2.5-0.5B-Instruct",
+  "llm_real": true,
+  "decoding": "greedy (do_sample=False)",
+  "max_output_tokens": 220,
+  "recuperador": {
+    "condicion": "C",
+    "denso": "intfloat/multilingual-e5-small + FAISS IndexFlatIP",
+    "reranker": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+    "passages": 2115,
+    "construccion_s": 92.1
+  },
+  "limites": {
+    "max_steps": 6,
+    "max_tool_calls": 4,
+    "max_invalid_outputs": 2,
+    "max_tool_errors": 2,
+    "no_progress_limit": 2,
+    "total_deadline_s": 300.0,
+    "max_input_tokens": 2200,
+    "max_output_tokens": 220,
+    "max_total_tokens": 16000,
+    "max_observation_chars": 1400,
+    "memory_token_budget": 350
+  },
+  "tool_timeout_s": {
+    "buscar_articulos": 20.0,
+    "leer_articulo": 2.0,
+    "computar_vencimiento": 2.0
+  },
+  "memoria": {
+    "top_k": 2,
+    "min_relevancia": 0.75,
+    "pesos": {
+      "relevancia": 0.7,
+      "recencia": 0.2,
+      "importancia": 0.1
+    }
+  },
+  "corpus_sha256": "1fd2de29146dfd400b35215d04f6abe10e1a1541a7264e64eb20b4a8105974c4",
+  "datos_sha256": {
+    "tasks.jsonl": "ea6b5b623841a029fecf6979df9aa8ad627bb7d3509344ec3f501eb9dd998d6e",
+    "expected_results.jsonl": "1170328a34bf35e79d5d18a68c667c863b977182ea57b42f4fc63316919bd5c8",
+    "memory_scenarios.jsonl": "7d096917d0becf8dc3e5520af2b3399b9f3e63d6aa1e5eb6e8bce044c160b5ab",
+    "versiones_corpus.json": "42e8d54d8ec21824db1534b5a385e8d1517aacbd1f8352426ac9f4f0789d4c09"
+  },
+  "preparacion_s": 93.7,
+  "split": "test",
+  "commit_repo": "desconocido",
+  "baseline_A": {
+    "descripcion": "Workflow W0 de la PC3 (plan fijo), sin cambios",
+    "etiqueta": "pc3",
+    "commit": "92efaaf",
+    "politica_pc3": "W0_workflow",
+    "protocolo": "v2"
+  },
+  "intervencion": {
+    "nombre": "contexto adaptativo",
+    "variantes_dev": {
+      "B_rem": "sigue remisiones pendientes de los artículos leídos (profundidad 1, dentro del presupuesto de herramientas)",
+      "B_rem_comp": "B_rem + compacta en la búsqueda los extractos de artículos ya leídos completos"
+    },
+    "regla_seleccion": "en dev, mayor U con lambda 0.1; si empatan, menor C medio; si siguen empatadas, B_rem (cambio más simple)",
+    "seleccionada": "B_rem_comp",
+    "seleccion_dev": "S igual en las tres configuraciones (2/6); U(0.1): B_rem_comp 0.227, B_rem 0.224, A 0.238. Por la regla declarada se fija B_rem_comp como B. A tiene mayor U en dev; test se ejecuta igual porque la comparación A-B es el experimento"
+  }
+}

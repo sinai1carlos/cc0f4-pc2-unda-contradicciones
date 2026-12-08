@@ -13,13 +13,20 @@
     "max_output_tokens": 220
   },
   "limites": "pc3/src/pc3_config.py Limits(), sin cambios: max_steps 6, max_tool_calls 4, max_invalid_outputs 2, max_tool_errors 2, no_progress_limit 2, total_deadline_s 300, max_input_tokens 2200, max_total_tokens 16000, max_observation_chars 1400",
-  "herramientas": ["buscar_articulos", "leer_articulo", "computar_vencimiento"],
+  "herramientas": [
+    "buscar_articulos",
+    "leer_articulo",
+    "computar_vencimiento"
+  ],
   "costo": {
     "C": "tokens totales del LLM por tarea (entrada + salida); las llamadas a herramientas y la latencia se reportan aparte",
     "C_ref": 1137,
     "origen_C_ref": "media de tokens por tarea de W0 en la corrida v2 de la PC3 (14785 tokens / 13 tareas), fijada antes de ejecutar la PC4",
     "lambda": 0.1,
-    "lambdas_reportados": [0.0, 0.1],
+    "lambdas_reportados": [
+      0.0,
+      0.1
+    ],
     "utilidad": "U = S - lambda * (C / C_ref), con S y C medios por tarea"
   },
   "intervencion": {
@@ -35,5 +42,10 @@
   "particiones": {
     "dev": "data/tasks_dev.jsonl (6 tareas de la PC3: T02, T04, T06, T07, T08, T11); solo aquí se elige la variante",
     "test": "data/tasks_test.jsonl (10 tareas nuevas, 3 difíciles: P02, P05, P06); se ejecuta una vez, después de fijar la variante"
+  },
+  "decision_final": {
+    "configuracion": "A",
+    "motivo": "En test, S(A)=S(B)=0.2 (2/10) y B cuesta 374 tokens más por tarea; U(0.1): A 0.106, B 0.073. Se conserva A.",
+    "uso_en_pc5": "La PC5 congela A (W0 de la PC3, commit 92efaaf) sin cambios."
   }
 }

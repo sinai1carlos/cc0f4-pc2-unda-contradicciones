@@ -1,0 +1,3 @@
+config,tareas,S,S_dificiles,C_tokens,llamadas_herramienta,latencia_s,fallos,salidas_invalidas,U_lambda_0.0,U_lambda_0.1
+A,10,0.2,0.0,1072.1,2.2,38.715,8,4,0.2,0.106
+B_rem_comp,10,0.2,0.0,1446.1,2.9,48.771,8,6,0.2,0.073
