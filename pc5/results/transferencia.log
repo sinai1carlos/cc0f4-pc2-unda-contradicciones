@@ -1,0 +1,11 @@
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  24%|██▎       | 47/199 [00:00<00:00, 465.04it/s]Loading weights:  47%|████▋     | 94/199 [00:00<00:00, 447.25it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 701.76it/s]
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (526 > 512). Running this sequence through the model will result in indexing errors
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights:  43%|████▎     | 87/201 [00:00<00:00, 865.83it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 1011.23it/s]
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  22%|██▏       | 65/290 [00:00<00:00, 613.38it/s]Loading weights:  44%|████▍     | 127/290 [00:00<00:00, 526.77it/s]Loading weights:  63%|██████▎   | 182/290 [00:00<00:00, 530.50it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 714.15it/s]
+task_id        sistema  exito                conclusion               articulos             reglas derrotadas  tokens  llamadas_llm stop_reason
+     N1 neurosimbolico      1               se_suspende cc_art_1994,cc_art_2005 E2005_1994_8,R2005      R2005       0             0         NaN
+     N2 neurosimbolico      1        prohibido_adquirir             cc_art_1366            R1366_6                  0             0         NaN
+     N3 neurosimbolico      1 -se_traslada_al_dia_habil  cc_art_2007,cc_art_183       E2007,R183_5     R183_5       0             0         NaN
+     N1          pc4_A      0                  ABSTIENE                                                          1500             2     ABSTAIN
+     N2          pc4_A      0                  ABSTIENE                                                          1198             1     ABSTAIN
+     N3          pc4_A      0                  ABSTIENE                                                          1830             2     ABSTAIN

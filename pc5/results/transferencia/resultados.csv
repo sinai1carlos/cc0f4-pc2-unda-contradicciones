@@ -1,0 +1,7 @@
+task_id,sistema,exito,conclusion,articulos,reglas,derrotadas,tokens,llamadas_llm,stop_reason,respuesta,fallo
+N1,neurosimbolico,1,se_suspende,"cc_art_1994,cc_art_2005","E2005_1994_8,R2005",R2005,0,0,,,
+N2,neurosimbolico,1,prohibido_adquirir,cc_art_1366,R1366_6,,0,0,,,
+N3,neurosimbolico,1,-se_traslada_al_dia_habil,"cc_art_2007,cc_art_183","E2007,R183_5",R183_5,0,0,,,
+N1,pc4_A,0,ABSTIENE,,,,1500,2,ABSTAIN,"La caducidad no admite interrupción ni suspensión, salvo el caso previsto en el artículo 1994, inciso 8.","terminacion ABSTAIN no está en ['SUCCESS']; estado ABSTIENE != RESPONDE; faltan citas ['cc_art_2005', 'cc_art_1994']; la respuesta no contiene ['se suspende', 'si se suspende', 'admite suspension', 'puede suspenderse']"
+N2,pc4_A,0,ABSTIENE,,,,1198,1,ABSTAIN,No rigen las prohibiciones de los incisos 6 y 7 del artículo 1366 cuando se trate del derecho de copropiedad o de la dación en pago.,terminacion ABSTAIN no está en ['SUCCESS']; estado ABSTIENE != RESPONDE; faltan citas ['cc_art_1366']
+N3,pc4_A,0,ABSTIENE,,,,1830,2,ABSTAIN,La respuesta está incompleta o incorrecta. Necesitaría información adicional sobre qué artículo específico está siendo evaluado para poder responder adecuadamente.,"terminacion ABSTAIN no está en ['SUCCESS']; estado ABSTIENE != RESPONDE; faltan citas ['cc_art_2007']; la respuesta no contiene ['no se traslada', 'aunque sea inhabil', 'aunque este sea inhabil']"

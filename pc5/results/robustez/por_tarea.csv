@@ -1,0 +1,13 @@
+condicion,task_id,exitos,intentos,huellas_distintas,pass3
+original,O1,0,3,1,0
+original,O2,0,3,1,0
+original,O3,0,3,1,0
+original,O4,0,3,1,0
+original,O5,0,3,1,0
+original,O6,0,3,1,0
+variante,V1,3,3,1,1
+variante,V2,3,3,1,1
+variante,V3,0,3,1,0
+variante,V4,0,3,1,0
+variante,V5,0,3,1,0
+variante,V6,0,3,1,0
