@@ -1,0 +1,3 @@
+policy,tareas,task_success,termination_correct,steps_media,tool_calls_media,tool_errors_total,invalid_outputs_total,repeated_actions_total,prompt_tokens_media,output_tokens_media,latency_ms_media
+W0_workflow,13,0.231,0.231,3.77,2.0,3,20,0,937.1,89.1,59875.6
+W1_agente,13,0.077,0.077,2.08,0.46,4,14,3,1225.1,80.7,62989.3

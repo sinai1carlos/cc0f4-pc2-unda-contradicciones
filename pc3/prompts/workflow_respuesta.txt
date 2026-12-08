@@ -1,0 +1,15 @@
+TAREA: {pregunta}
+ARTÍCULOS INDICADOS: {articulos}
+DATOS DE PLAZO: {plazo}
+OBSERVACIONES:
+{observaciones}
+{rechazo}Redacta la RESPUESTA FINAL usando solo las OBSERVACIONES. Devuelve solo un objeto JSON con estos cuatro campos:
+- "estado": "RESPONDE" o "ABSTIENE"
+- "relacion": "REGLA_EXCEPCION", "CONTRADICCION", "COMPLEMENTARIAS" o "NO_APLICA"
+- "respuesta": texto breve, nunca vacío
+- "citas": lista de identificadores cc_art_N tomados de las OBSERVACIONES; con "RESPONDE" lleva al menos uno
+
+Ejemplo (artículo ilustrativo):
+{{"estado": "RESPONDE", "relacion": "NO_APLICA", "respuesta": "El contrato es el acuerdo de dos o más partes para crear, regular, modificar o extinguir una relación jurídica patrimonial.", "citas": ["cc_art_1351"]}}
+
+Reglas: no escribas fechas, la fecha la calculó la herramienta; si la única base es un artículo NO VIGENTE, si una herramienta falló o si la evidencia no responde la pregunta, usa "ABSTIENE" y explica el motivo en "respuesta".

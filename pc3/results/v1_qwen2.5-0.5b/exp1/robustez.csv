@@ -1,0 +1,11 @@
+id,prueba,task_id,esperado,obtenido,correcto,fecha_en_respuesta,tool_errors,invalid_outputs,pasos,traza
+R01,error transitorio recuperado por la política de la herramienta,T02-transitorio_una_vez,SUCCESS,SUCCESS,1,2026-11-02,0,0,2,results/traces/robustez_R01.jsonl
+R02,error transitorio persistente; respuesta sin fecha verificada rechazada,T08,TOOL_ERROR,TOOL_ERROR,1,,2,1,3,results/traces/robustez_R02.jsonl
+R03,salida inválida de la herramienta y salidas inválidas del modelo,T09,INVALID_OUTPUT,INVALID_OUTPUT,1,,1,2,3,results/traces/robustez_R03.jsonl
+R04,acción repetida,T04,REPEATED_ACTION,REPEATED_ACTION,1,,0,0,2,results/traces/robustez_R04.jsonl
+R05,agotamiento de llamadas a herramientas,T04,MAX_STEPS,MAX_STEPS,1,,0,0,5,results/traces/robustez_R05.jsonl
+R06,llamadas sin información nueva,R-NP,NO_PROGRESS,NO_PROGRESS,1,,0,0,4,results/traces/robustez_R06.jsonl
+R07,evidencia insuficiente: abstención,T13,ABSTAIN,ABSTAIN,1,,0,0,2,results/traces/robustez_R07.jsonl
+R08,evidencia insuficiente no detectada: respuesta con una cita observada pero irrelevante,T13,SUCCESS,SUCCESS,1,,0,0,2,results/traces/robustez_R08.jsonl
+R09,artículo derogado: abstención,T12,ABSTAIN,ABSTAIN,1,,0,0,2,results/traces/robustez_R09.jsonl
+R10,deadline total agotado,T04,TIMEOUT,TIMEOUT,1,,0,0,0,results/traces/robustez_R10.jsonl

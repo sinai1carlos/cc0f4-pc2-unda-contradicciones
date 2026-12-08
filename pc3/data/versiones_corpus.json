@@ -1,0 +1,14 @@
+{
+  "v2_actual": {
+    "descripcion": "corpus_cc_peru_v2.json del examen parcial, sin cambios",
+    "cambios": []
+  },
+  "escenario_pre_dleg1384": {
+    "descripcion": "Actualización del escenario, declarada: estado del corpus antes del D. Leg. 1384 (2018) para los artículos de responsabilidad de incapaces. Solo cambia la vigencia; los textos son los del corpus real.",
+    "cambios": [
+      {"id": "cc_art_1975", "vigente": true},
+      {"id": "cc_art_1976", "vigente": true},
+      {"id": "cc_art_1976_A", "presente": false}
+    ]
+  }
+}

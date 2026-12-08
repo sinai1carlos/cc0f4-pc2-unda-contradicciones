@@ -1,0 +1,8 @@
+TAREA: {pregunta}
+ARTÍCULOS INDICADOS: {articulos}
+DATOS DE PLAZO: {plazo}
+OBSERVACIONES:
+{observaciones}
+{rechazo}Redacta la RESPUESTA FINAL usando solo las OBSERVACIONES. Devuelve solo este objeto JSON:
+{{"estado": "RESPONDE" o "ABSTIENE", "relacion": "REGLA_EXCEPCION" o "CONTRADICCION" o "COMPLEMENTARIAS" o "NO_APLICA", "respuesta": "texto breve", "citas": ["cc_art_N"]}}
+Reglas: cita solo identificadores de las OBSERVACIONES; no escribas fechas, la fecha la calculó la herramienta; si la única base es un artículo NO VIGENTE, si una herramienta falló o si la evidencia no responde la pregunta, usa "ABSTIENE".

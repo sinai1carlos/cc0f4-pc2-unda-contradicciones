@@ -1,0 +1,7 @@
+TAREA: {pregunta}
+ARTÍCULOS INDICADOS: {articulos}
+DATOS DE PLAZO: {plazo}
+{memoria}ESTADO: paso {paso} de {max_pasos}; llamadas a herramientas restantes: {llamadas_restantes}; identificadores observados: {observados}
+OBSERVACIONES:
+{observaciones}
+{rechazo}Devuelve solo el JSON de la siguiente acción.

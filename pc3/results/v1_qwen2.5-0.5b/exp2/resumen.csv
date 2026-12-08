@@ -1,0 +1,5 @@
+memory_config,interacciones,task_success,memory_recall_accuracy,recall_n/d,cross_session_retention,retention_n/d,stale_memory_error_rate,stale_n/d,wrong_memory_use_rate,wrong_n/d,context_tokens_media,memory_block_tokens_media,latency_ms_media
+M0,9,0.0,0.0,0/3,0.0,0/2,0.0,0/2,,0/0,1222.0,0.0,80348.7
+M1,9,0.0,0.0,0/3,0.0,0/2,0.0,0/2,0.0,0/3,1261.4,29.6,79846.7
+M2,9,0.0,0.0,0/3,1.0,2/2,0.0,0/2,0.0,0/8,1538.3,172.7,85374.2
+M3,9,0.0,0.0,0/3,0.0,0/2,0.0,0/2,,0/0,1222.0,0.0,64380.1
