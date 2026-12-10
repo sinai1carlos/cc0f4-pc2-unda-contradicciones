@@ -3,7 +3,7 @@
 **Autor:** Carlos Sinai Unda Miguel
 **Tema (continuación de PC1 a PC4):** detección de contradicciones normativas en el Código Civil peruano.
 **Configuración evaluada:** la que conservé en la PC4, es decir, A = workflow W0 de la PC3 (etiqueta `pc3`, commit `92efaaf`). La decisión está en `../pc4/config.json` (`decision_final`), commit `ef864c9`.
-**Commits de esta práctica:** `37d3c19` (casos, variantes, esperados, perturbaciones y piloto fijados antes de ejecutar) y el commit de resultados posterior.
+**Commits de esta práctica:** `37d3c19` (casos, variantes, esperados, perturbaciones y piloto fijados antes de ejecutar) y `f7d6218` (resultados, piloto, README y diapositivas).
 
 ## 1. Qué se congela
 
@@ -131,6 +131,7 @@ pc5/
   src/run_pc5.py              36 ejecuciones, huellas y métricas
   src/neurosimbolico.py       motor de reglas y baseline con la configuración congelada
   tests/test_pc5.py           pruebas sin modelos
+  notebooks/pc5.ipynb         lo fundamental en un notebook: perturbaciones, robustez, errores, piloto y verificaciones
   results/robustez/           runs.jsonl, por_ejecucion.csv, por_tarea.csv, resumen.csv, manifest.json, traces/
   results/transferencia/      resultados.csv y traces/
   results/*.log               salida de las corridas
@@ -140,13 +141,24 @@ pc5/
 Se usa la imagen Docker del curso, desde la raíz del repositorio:
 
 ```bash
+# notebook con lo fundamental (modo validación por defecto, sin modelos, menos de un minuto)
+docker run --rm -p 8888:8888 -v "$PWD":/workspace -w /workspace/pc5/notebooks cc0f4:2026-2 \
+  jupyter lab --ip=0.0.0.0 --no-browser --allow-root
+
+# pruebas sin descargar modelos
 docker run --rm -v "$PWD":/workspace -w /workspace/pc5 cc0f4:2026-2 python -m pytest -q tests
+
+# corridas reales en CPU
 docker run --rm -v "$PWD":/workspace -v "$PWD/../hf_cache":/hf -e HF_HOME=/hf -w /workspace/pc5 cc0f4:2026-2 \
   bash -lc "python src/run_pc5.py && python src/neurosimbolico.py --llm"
 ```
 
+Los comandos están escritos para bash. En PowerShell se reemplaza `$PWD` por `${PWD}` y en CMD por `%cd%`; las líneas que terminan en `\` se escriben en una sola línea.
+
 Tiempo en CPU: unos 8 min de preparación, unos 27 min para las 36 ejecuciones y unos 3 min para el piloto. `python src/run_pc5.py --resumen` recalcula las métricas sin ejecutar nada.
 
-## 9. Uso de IA
+## 9. Declaración de autoría y uso de IA
 
-_(Pendiente: declaración del autor.)_
+Declaro que comprendo el código, los resultados y las explicaciones entregadas en esta práctica. Utilicé herramientas de IA como apoyo, pero la implementación final, la interpretación técnica y la defensa del trabajo son responsabilidad mía.
+
+Usé IA (Claude) para generar una primera versión de los scripts de ejecución (`src/run_pc5.py`), del motor neuro-simbólico (`src/neurosimbolico.py`), de las pruebas, del notebook y de la redacción del README y las diapositivas. Ejecuté el notebook y las pruebas, recalculé las métricas de robustez desde las corridas guardadas y comprobé que coinciden con las tablas de este documento. La decisión de congelar la configuración A de la PC4, la definición de los casos, las variantes y los resultados esperados, y la interpretación de los resultados son responsabilidad mía.
