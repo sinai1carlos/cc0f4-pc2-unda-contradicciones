@@ -3,7 +3,8 @@
 **Autor:** Carlos Sinai Unda Miguel
 **Tema (continuación de PC1, PC2, examen parcial y PC3):** detección de contradicciones normativas en el Código Civil peruano.
 **Baseline A:** workflow W0 de la PC3, etiqueta `pc3` (commit `92efaaf`), protocolo v2.
-**Commits de esta práctica:** `d1716d0` (tareas, criterios y código de B fijados antes de ejecutar), `f804a3d` (corrección de un criterio de P02 antes de test), `6adb3b3` (dev y elección de la variante), `ef864c9` (test y decisión).
+**Commits de esta práctica:** `d1716d0` (tareas, criterios y código de B fijados antes de ejecutar), `f804a3d` (corrección de un criterio de P02 antes de test), `6adb3b3` (dev y elección de la variante), `ef864c9` (test y decisión), `15f7acb` (README y diapositivas).
+**Modalidad:** individual.
 
 ## 1. Cuello de botella observado en la PC3
 
@@ -105,6 +106,7 @@ pc4/
   src/run_pc4.py           ejecución de A y B, trazas y tabla por tarea
   src/analisis.py          S, C, latencia, U(λ), diferencias B − A y tabla pareada
   tests/test_adaptive.py   pruebas sin modelos (modo de validación de la PC3)
+  notebooks/pc4.ipynb      lo fundamental en un notebook: intervención, verificaciones, resultados y decisión
   results/dev, results/test  runs.jsonl, por_tarea.csv, resumen.csv, pareado_*.csv, manifest.json, traces/
   slides/PC4_CC0F4.pdf     4 diapositivas (se generan con slides/hacer_slides.py)
 ```
@@ -112,6 +114,10 @@ pc4/
 La PC4 importa el código de `../pc3/src` y `../parcial/src` sin copiarlo. Para reproducirla, se usa la imagen Docker del curso (`cc0f4:2026-2`) desde la raíz del repositorio:
 
 ```bash
+# notebook con lo fundamental (modo validación por defecto, sin modelos, menos de un minuto)
+docker run --rm -p 8888:8888 -v "$PWD":/workspace -w /workspace/pc4/notebooks cc0f4:2026-2 \
+  jupyter lab --ip=0.0.0.0 --no-browser --allow-root
+
 # pruebas sin descargar modelos (6 pruebas; las 20 de la PC3 se corren igual desde /workspace/pc3)
 docker run --rm -v "$PWD":/workspace -w /workspace/pc4 cc0f4:2026-2 python -m pytest -q tests
 
@@ -122,8 +128,21 @@ docker run --rm -v "$PWD":/workspace -v "$PWD/../hf_cache":/hf -e HF_HOME=/hf -w
   bash -lc "python src/run_pc4.py --split test --configs A,B && python src/analisis.py --split test"
 ```
 
+Los comandos están escritos para bash. En PowerShell se reemplaza `$PWD` por `${PWD}` y en CMD por `%cd%`; las líneas que terminan en `\` se escriben en una sola línea.
+
 Tiempos en mi equipo (CPU, Docker Desktop): unos 8 min para construir el índice y cargar los modelos, unos 15 min para dev y unos 15 min para test. Las corridas se retoman si se interrumpen: se saltan los pares (tarea, configuración) ya guardados. Para regenerar los resultados desde cero, hay que borrar `results/<split>/runs.jsonl`.
 
-## 10. Uso de IA
+## 10. Demostración
 
-_(Pendiente: declaración del autor.)_
+Para la defensa uso `notebooks/pc4.ipynb` en modo validación:
+
+- **Ejecución:** sección 3. En P01, B lee el art. 50 porque el art. 51 remite a él; en P10, sin remisiones, B hace lo mismo que A.
+- **Origen de una métrica:** sección 1 (C_ref = 1137 es la media de tokens de W0 en la PC3, 14785 / 13) y sección 6 (U = S − λ·C/C_ref con λ = 0.1).
+- **Costo de la intervención:** sección 6, +374 tokens (+35 %) y +10 s por tarea, con el mismo éxito.
+- **Fallo observado:** sección 7, P06. B tiene en el contexto el inciso que pide la pregunta y aun así responde que no encuentra la información.
+
+## 11. Declaración de autoría y uso de IA
+
+Declaro que comprendo el código, los resultados y las explicaciones entregadas en esta práctica. Utilicé herramientas de IA como apoyo, pero la implementación final, la interpretación técnica y la defensa del trabajo son responsabilidad mía.
+
+Usé IA (Claude) para generar una primera versión de la política B (src/adaptive.py), de los scripts de ejecución y análisis (src/run_pc4.py, src/analisis.py), de las pruebas, del notebook y de la redacción del README y las diapositivas. Revisé el código, ejecuté el notebook, incluidas las verificaciones de la sección 4, y comprobé que las cifras coinciden con los archivos de results/. La elección de seguir trabajando sobre el workflow de la PC3, la definición de las tareas y los resultados esperados, y la decisión final de conservar A son responsabilidad mía.
