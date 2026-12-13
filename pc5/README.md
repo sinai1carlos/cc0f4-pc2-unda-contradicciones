@@ -4,6 +4,7 @@
 **Tema (continuación de PC1 a PC4):** detección de contradicciones normativas en el Código Civil peruano.
 **Configuración evaluada:** la que conservé en la PC4, es decir, A = workflow W0 de la PC3 (etiqueta `pc3`, commit `92efaaf`). La decisión está en `../pc4/config.json` (`decision_final`), commit `ef864c9`.
 **Commits de esta práctica:** `37d3c19` (casos, variantes, esperados, perturbaciones y piloto fijados antes de ejecutar) y `f7d6218` (resultados, piloto, README y diapositivas).
+**Video:** [carpeta de Google Drive](https://drive.google.com/drive/folders/1TOAcT0roOB187xXruEbx0QZopuFi1Etb), archivo `CC0F4_PC5_VIDEO.mp4`. Grabado sobre el commit `34e5e43` (código, notebook y resultados de esta práctica).
 
 ## 1. Qué se congela
 
@@ -141,8 +142,9 @@ pc5/
 Se usa la imagen Docker del curso, desde la raíz del repositorio:
 
 ```bash
-# notebook con lo fundamental (modo validación por defecto, sin modelos, menos de un minuto)
-docker run --rm -p 8888:8888 -v "$PWD":/workspace -w /workspace/pc5/notebooks cc0f4:2026-2 \
+# notebook con lo fundamental: en modo validación (por defecto) no usa modelos y corre en menos de un minuto;
+# con MODO_REAL = True usa el modelo real y guarda los modelos descargados en ../hf_cache
+docker run --rm -p 8888:8888 -v "$PWD":/workspace -v "$PWD/../hf_cache":/hf -e HF_HOME=/hf -w /workspace/pc5/notebooks cc0f4:2026-2 \
   jupyter lab --ip=0.0.0.0 --no-browser --allow-root
 
 # pruebas sin descargar modelos

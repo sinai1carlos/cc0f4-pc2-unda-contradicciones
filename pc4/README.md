@@ -5,6 +5,7 @@
 **Baseline A:** workflow W0 de la PC3, etiqueta `pc3` (commit `92efaaf`), protocolo v2.
 **Commits de esta práctica:** `d1716d0` (tareas, criterios y código de B fijados antes de ejecutar), `f804a3d` (corrección de un criterio de P02 antes de test), `6adb3b3` (dev y elección de la variante), `ef864c9` (test y decisión), `15f7acb` (README y diapositivas).
 **Modalidad:** individual.
+**Video:** [carpeta de Google Drive](https://drive.google.com/drive/folders/1TOAcT0roOB187xXruEbx0QZopuFi1Etb), archivo `CC0F4_PC4_VIDEO.mp4`. Grabado sobre el commit `34e5e43` (código, notebook y resultados de esta práctica).
 
 ## 1. Cuello de botella observado en la PC3
 
@@ -114,8 +115,9 @@ pc4/
 La PC4 importa el código de `../pc3/src` y `../parcial/src` sin copiarlo. Para reproducirla, se usa la imagen Docker del curso (`cc0f4:2026-2`) desde la raíz del repositorio:
 
 ```bash
-# notebook con lo fundamental (modo validación por defecto, sin modelos, menos de un minuto)
-docker run --rm -p 8888:8888 -v "$PWD":/workspace -w /workspace/pc4/notebooks cc0f4:2026-2 \
+# notebook con lo fundamental: en modo validación (por defecto) no usa modelos y corre en menos de un minuto;
+# con MODO_REAL = True usa el modelo real y guarda los modelos descargados en ../hf_cache
+docker run --rm -p 8888:8888 -v "$PWD":/workspace -v "$PWD/../hf_cache":/hf -e HF_HOME=/hf -w /workspace/pc4/notebooks cc0f4:2026-2 \
   jupyter lab --ip=0.0.0.0 --no-browser --allow-root
 
 # pruebas sin descargar modelos (6 pruebas; las 20 de la PC3 se corren igual desde /workspace/pc3)
