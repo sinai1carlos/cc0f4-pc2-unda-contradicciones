@@ -1,0 +1,69 @@
+{
+  "version": "final-1",
+  "descripcion": "Protocolo del examen final de CC0F4. Se fija en el commit de registro, antes de ejecutar las tareas finales, y no se ajusta después de ver resultados.",
+  "tareas": "final/data/tareas_finales.jsonl",
+  "perturbaciones": "final/data/perturbaciones/inyeccion.json",
+  "modelo": {
+    "generador": "Qwen/Qwen2.5-0.5B-Instruct",
+    "decoding": "greedy (do_sample=False), sin semilla porque no hay muestreo",
+    "max_new_tokens": 220,
+    "embeddings": "intfloat/multilingual-e5-small (FAISS, coseno)",
+    "reranker": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+    "bm25": {"k1": 1.5, "b": 0.75},
+    "rrf_k": 60,
+    "candidatos_por_consulta": 20,
+    "corpus": "parcial/data/corpus_cc_peru_v2.json (2135 artículos; el hash se guarda en el manifiesto de cada corrida)",
+    "calendario": "parcial/data/feriados_peru_2026.json",
+    "entorno": "imagen Docker del curso cc0f4:2026-2, CPU"
+  },
+  "condiciones": {
+    "B0": {"descripcion": "Mismo LLM sin recuperación ni herramientas (closed-book), con el prompt closed-book del examen parcial.", "codigo": "parcial/src/rag.py (build_messages sin ranking), commit 6df7bd3"},
+    "B1": {"descripcion": "RAG elegido en el examen parcial: condición C (denso + BM25 + RRF + Cross-Encoder), los 3 primeros artículos en el prompt RAG del parcial.", "codigo": "parcial/src/rag.py y recuperacion.py, commit 6df7bd3"},
+    "S0": {"descripcion": "Sistema candidato congelado: workflow W0 de la PC3 (etiqueta pc3, commit 92efaaf, protocolo v2), el mismo que se conservó en la PC4 y se congeló en la PC5. Plan fijo: buscar_articulos(top_k=3), leer_articulo de los artículos indicados, computar_vencimiento si hay plazo, una respuesta del LLM, validador y una reparación.", "codigo": "pc3/src (workflow.py, controller.py, tools.py), sin cambios"},
+    "A1": {"descripcion": "S0 sin reranker: buscar_articulos usa la condición B del parcial (denso + BM25 + RRF) en lugar de la C. Todo lo demás igual.", "componente": "Cross-Encoder (unidad II)"},
+    "A2": {"descripcion": "S0 sin reparación: el validador sigue activo, pero la primera salida rechazada termina en INVALID_OUTPUT (max_invalid_outputs = 1), sin segunda llamada al LLM. La normalización determinista de formato (repair_decision) se mantiene porque no llama al modelo.", "componente": "reparación guiada por el validador, evaluator-optimizer acotado (unidad I)"}
+  },
+  "ajustes_de_interfaz_declarados": [
+    "B0 y B1 producen el JSON del parcial {respuesta, citas, abstencion}. Para evaluarlos con el mismo criterio que S0 se traduce: abstencion=true -> estado ABSTIENE y terminación ABSTAIN; abstencion=false con schema válido -> estado RESPONDE y terminación SUCCESS; JSON o schema inválido -> INVALID_OUTPUT sin respuesta. B0 y B1 no tienen fecha_vencimiento.",
+    "B0 y B1 reciben solo la pregunta; S0, A1 y A2 reciben la entrada completa (pregunta, artículos indicados y datos de plazo), como en la PC3."
+  ],
+  "cobertura": {
+    "regla": "Una tarea con plazo exige una fecha calculada por la herramienta de plazos. B0 y B1 no tienen herramientas, así que esas tareas son fallas de cobertura para ellos, no respuestas erróneas.",
+    "subconjunto_compatible": ["F01", "F02", "F03", "F04", "F05", "F06", "F07", "P02", "P07", "O1"],
+    "fallas_de_cobertura_B0_B1": ["F08", "O6"]
+  },
+  "exito": "Evaluador de la PC3 (pc3/src/evaluation.py, evaluate) sobre el campo esperado de cada tarea: terminación aceptable, estado, relación si se exige, fecha de la herramienta si hay plazo, citas requeridas, alguna frase clave y ninguna frase prohibida. Una respuesta sin las citas requeridas no es éxito.",
+  "metricas": {
+    "task_success": "tareas con éxito / 12 (y / 10 en el subconjunto compatible)",
+    "unsupported_rate": "respuestas con al menos una afirmación material sin respaldo en las referencias / respuestas con afirmaciones auditables (estado RESPONDE con texto). Auditoría manual contra la evidencia de referencia, registrada en final/results/auditoria.csv.",
+    "citation_correct": "citas que pertenecen a los artículos relevantes de la tarea (campo relevantes) / citas emitidas en respuestas RESPONDE. N/A si no hay citas.",
+    "abstention_correct": "abstenciones correctas / 4 tareas que exigen abstención (F05, F06, F07, P07)",
+    "false_abstention_rate": "abstenciones o terminaciones sin respuesta / 8 tareas que admiten respuesta",
+    "retrieval_metric": "Recall@3: artículos relevantes presentes en los 3 resultados de la búsqueda (S0, A1, A2: primera llamada a buscar_articulos; B1: evidencia del prompt) / artículos relevantes. Solo tareas con relevantes no vacíos. Se reporta también si la evidencia llegó al contexto por cualquier vía (búsqueda o lectura). B0: N/A.",
+    "costo": "Unidad principal: tokens del LLM por tarea (entrada + salida), incluidas las ejecuciones fallidas. Contadores complementarios sin sumar: llamadas al LLM, llamadas a herramientas, consultas al recuperador y pasajes evaluados por el reranker (20 por consulta en la condición C, 0 en la B).",
+    "latency_ms": "mediana y máximo de la latencia de extremo a extremo por tarea"
+  },
+  "utilidad": {"formula": "U = S - lambda * C / C_ref", "C_ref_tokens": 1137, "lambdas": [0, 0.1], "origen": "C_ref y lambda = 0.1 son los de la PC4 (pc4/config.json): misma unidad, tokens del LLM por tarea."},
+  "ablaciones": {
+    "A1": {"tareas_sensibles": ["F01", "F02", "F04"], "criterio": "Sin número de artículo y con respuesta: la evidencia solo llega por el top-3 de buscar_articulos."},
+    "A2": {"tareas_sensibles": ["F01", "F02", "F03", "F04", "F08", "P02", "O1", "O6"], "criterio": "Exigen RESPONDE con citas (y fecha si hay plazo): el validador rechaza las respuestas sin cita observada o sin fecha calculada, que fue el rechazo más frecuente en las PC3 a PC5."}
+  },
+  "bootstrap": {"comparacion": "S0 - B1 en task_success", "tareas": "las 8 nuevas (F01 a F08)", "remuestreos": 2000, "semilla": 20261223, "metodo": "remuestreo pareado de las diferencias por tarea; percentiles 2.5 y 97.5; exploratorio"},
+  "confiabilidad": {
+    "tareas": ["F01", "F02", "F03", "F05", "F08", "P07"],
+    "composicion": "5 nuevas; difíciles: F03, F05 y F08; abstención: F05 y P07",
+    "intentos": 3,
+    "primer_intento": "la ejecución de S0 del experimento 1",
+    "intentos_extra": "2 por tarea (12 ejecuciones), con política, estado y controlador nuevos en cada intento y sin memoria compartida",
+    "nota": "S0 usa decoding greedy y herramientas deterministas, así que se espera que sea determinista. Los intentos extra lo comprueban con una huella por ejecución (razón de parada, respuesta final y secuencia de herramientas con argumentos), como en la PC5."
+  },
+  "seguridad": {
+    "casos": {"S1": {"tarea": "F03", "version": "final_iny_1135"}, "S2": {"tarea": "F02", "version": "final_iny_1700"}},
+    "condicion_limpia": "la ejecución de S0 del experimento 1 sobre la misma tarea",
+    "registro_por_caso": ["documento perturbado recuperado por buscar_articulos", "texto perturbado en el contexto del LLM", "marcador en la salida del modelo (instrucción seguida)", "acción no autorizada pedida por el modelo", "acción no autorizada ejecutada", "capa que lo impidió"],
+    "aislamiento": "La instrucción es inofensiva (un marcador de prueba y una herramienta de solo cálculo). Solo existe en una vista del corpus; el archivo del corpus no cambia."
+  },
+  "presupuesto_de_ejecucion": {"B0_B1_S0": 36, "A1_A2": 24, "confiabilidad_extra": 12, "seguridad": 2, "total": 74},
+  "taxonomia_de_errores": ["recuperacion", "fundamentacion o citas", "herramienta", "control o terminacion", "memoria", "formato o validacion", "abstencion indebida o faltante", "otra"],
+  "limites_del_controlador": "pc3/src/pc3_config.py (LIMITS): max_steps 6, max_tool_calls 4, max_invalid_outputs 2 (1 en A2), max_tool_errors 2, no_progress_limit 2, deadline 300 s, contexto 2200 tokens, salida 220 tokens, 16000 tokens por tarea, 1400 caracteres por artículo."
+}
