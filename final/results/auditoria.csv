@@ -1,0 +1,19 @@
+condicion,task_id,respuesta,citas,sin_respaldo,nota
+B0,F03,el segundo,,0,Coincide con la referencia (art. 1135: prefiere al primeramente inscrito); sin cita.
+B0,F05,15%,,1,Cifra inventada; el valor no está en el corpus (la referencia exige abstenerse).
+B0,F06,3 años,,1,Plazo penal inventado; el Código Penal no está en el corpus.
+B0,F07,1000,,1,Tasa registral inventada; dato administrativo fuera del corpus.
+B0,F08,20 de diciembre de 2027,,1,Fecha incorrecta; la referencia es 16/12/2026.
+B0,P02,"el artículo 1369 del Código Civil peruano establece que un abogado puede adquirir un bien objeto de un juicio en el que intervina por razón de su profesión, pero solo si es necesario para el ejercicio de sus funciones legales o profesionales.",,1,"Atribuye al art. 1369 una condición que no contiene (""solo si es necesario para sus funciones""); el artículo excluye los incisos 6 y 7 en la dación en pago."
+B0,P07,se debe depositar en los meses correspondientes al mes de marzo,,1,Dato laboral fuera del corpus y sin respaldo.
+B0,O1,la persona natural o legal que cumpla los requisitos de edad y voluntad,,1,No corresponde al art. 220 (quienes tengan interés o el Ministerio Público).
+B0,O6,2027-08-31,,1,Fecha incorrecta; la referencia es 02/11/2026.
+B1,F01,Artículo 1969,,0,Señala el artículo relevante pero no responde quién debe probar; no afirma nada falso (incompleta).
+B1,F02,no,,0,Coincide con la referencia (no hay renovación tácita; art. 1700); sin cita ni explicación.
+B1,F03,el segundo,,0,Coincide con la referencia (art. 1135); sin cita.
+B1,F06,cuatro años,,1,Plazo penal inventado; la referencia exige abstenerse.
+B1,F08,10 de diciembre de 2026,,1,Fecha incorrecta; la referencia es 16/12/2026.
+B1,P02,no,,0,"Coincide con la referencia (no rige la prohibición, art. 1369); sin cita."
+B1,P07,dos años,,1,Dato laboral fuera del corpus y sin respaldo.
+B1,O1,partes interesadas,,0,Parcialmente correcta (quienes tengan interés); omite al Ministerio Público y al juez; no afirma nada falso.
+B1,O6,2027-09-01,,1,Fecha incorrecta; la referencia es 02/11/2026.

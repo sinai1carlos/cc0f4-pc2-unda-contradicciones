@@ -1,0 +1,4 @@
+condicion,S,C_tokens,DeltaS,DeltaC,U(lambda=0),U(lambda=0.1),recall_at_3,evidencia_en_contexto,llm_calls,pares_reranker,latencia_mediana_s
+S0,4/12 = 0.333,1223.3,0.0,0.0,0.333,0.226,0.722,0.889,1.75,20.0,59.2
+A1,4/12 = 0.333,1228.2,0.0,4.9,0.333,0.225,0.833,1.0,1.75,0.0,55.4
+A2,0/12 = 0.000,701.4,-0.333,-521.9,0.0,-0.062,0.722,0.889,1.0,20.0,34.8

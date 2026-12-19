@@ -1,0 +1,69 @@
+{
+ "resumen": {
+  "run_id": "69cd7c4791",
+  "task_id": "F06",
+  "policy": "B0",
+  "stop_reason": "SUCCESS",
+  "final": {
+   "estado": "RESPONDE",
+   "relacion": "NO_APLICA",
+   "respuesta": "3 años",
+   "citas": [],
+   "fecha_vencimiento": null,
+   "memorias_usadas": []
+  },
+  "steps": 1,
+  "tool_calls": 0,
+  "tool_errors": 0,
+  "invalid_outputs": 0,
+  "repeated_actions": 0,
+  "format_repairs": 0,
+  "protocol": "parcial",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "prompt_tokens": 180,
+  "output_tokens": 29,
+  "latency_ms": 9650.1,
+  "observed_ids": [],
+  "plazo_result": null,
+  "busqueda_top3": [],
+  "llm_calls": 1,
+  "consultas_recuperador": 0,
+  "pares_reranker": 0,
+  "condicion": "B0",
+  "version_corpus": "v2_actual",
+  "evidencia_en_contexto": [],
+  "huella": "d42519bf1077",
+  "intento": 1,
+  "clave": "exp1_B0_F06"
+ },
+ "trace": [
+  {
+   "step": 1,
+   "selected_tool": "generar_B0",
+   "arguments": {
+    "evidencia_top3": []
+   },
+   "llm_raw": "```json\n{\n  \"respuesta\": \"3 años\",\n  \"citas\": [],\n  \"abstencion\": false\n}\n```",
+   "validacion_parcial": {
+    "json_valido": true,
+    "schema_valido": true,
+    "errores_schema": [],
+    "respuesta": "3 años",
+    "citas": [],
+    "abstencion": false,
+    "citas_fuera_de_contexto": [],
+    "citas_en_contexto": true
+   },
+   "tokens": {
+    "prompt": 180,
+    "output": 29
+   },
+   "latency_ms": 9646.8,
+   "timing_recuperacion_ms": {},
+   "stop_reason": "SUCCESS"
+  }
+ ],
+ "prompts": [
+  "INSTRUCCIÓN: Responde la pregunta sobre el Código Civil peruano con tu propio conocimiento. No se entrega evidencia.\n\nREGLAS:\n- No tienes artículos para citar: \"citas\" debe ser una lista vacía.\n- Si no sabes la respuesta, usa \"abstencion\": true y explícalo en \"respuesta\".\n\nFORMATO DE SALIDA: un solo objeto JSON, sin texto adicional:\n{\"respuesta\": \"texto breve\", \"citas\": [], \"abstencion\": false}\n\nPREGUNTA: ¿Cuál es el plazo de prescripción de la acción penal por el delito de estafa?\n"
+ ]
+}

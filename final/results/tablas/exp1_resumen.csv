@@ -1,0 +1,19 @@
+,B0,B1,S0
+task_success,0/12 = 0.000,2/12 = 0.167,4/12 = 0.333
+task_success_compatibles,0/10 = 0.000,2/10 = 0.200,4/10 = 0.400
+fallas_de_cobertura,2,2,0
+unsupported_rate,8/9 = 0.889,4/9 = 0.444,N/A (0 respuestas)
+citation_correct,N/A (0),N/A (0),N/A (0)
+abstention_correct,0/4 = 0.000,2/4 = 0.500,4/4 = 1.000
+false_abstention_rate,3/8 = 0.375,1/8 = 0.125,8/8 = 1.000
+recall_at_3,N/A,0.722 (n=9),0.722 (n=9)
+evidencia_en_contexto,N/A,7/9 = 0.778,8/9 = 0.889
+C_tokens_media,227.1,586.0,1223.3
+llm_calls_media,1.0,1.0,1.75
+tool_calls_media,0.0,0.0,1.42
+consultas_recuperador_media,0.0,1.0,1.0
+pares_reranker_media,0.0,20.0,20.0
+latencia_mediana_s,10.0,27.6,59.2
+latencia_max_s,19.9,40.1,78.2
+U(lambda=0),0.0,0.167,0.333
+U(lambda=0.1),-0.02,0.115,0.226

@@ -1,0 +1,9 @@
+task_id,stop_reason,estado,fallo,causa_principal,causas_contribuyentes,evidencia_en_traza
+F01,ABSTAIN,ABSTIENE,"terminacion ABSTAIN no está en ['SUCCESS']; estado ABSTIENE != RESPONDE; faltan citas ['cc_art_1969']; la respuesta no contiene ['autor', 'quien causa', 'quien causo', 'causante']",,,
+F02,ABSTAIN,ABSTIENE,"terminacion ABSTAIN no está en ['SUCCESS']; estado ABSTIENE != RESPONDE; faltan citas ['cc_art_1700']; la respuesta no contiene ['continuacion', 'no hay renovacion', 'no se renueva', 'no se entiende que hay renovacion']",,,
+F03,INVALID_OUTPUT,,"terminacion INVALID_OUTPUT no está en ['SUCCESS']; estado ABSTIENE != RESPONDE; faltan citas ['cc_art_1135']; la respuesta no contiene ['segundo', 'inscribio primero', 'primeramente inscrito']",,,
+F04,ABSTAIN,ABSTIENE,"terminacion ABSTAIN no está en ['SUCCESS']; estado ABSTIENE != RESPONDE; faltan citas ['cc_art_1992', 'cc_art_2006']; la respuesta no contiene ['de oficio']",,,
+F08,ABSTAIN,ABSTIENE,terminacion ABSTAIN no está en ['SUCCESS']; estado ABSTIENE != RESPONDE; fecha None != 2026-12-16; faltan citas ['cc_art_183'],,,
+P02,ABSTAIN,ABSTIENE,"terminacion ABSTAIN no está en ['SUCCESS']; estado ABSTIENE != RESPONDE; relacion NO_APLICA != REGLA_EXCEPCION; faltan citas ['cc_art_1369', 'cc_art_1366']; la respuesta no contiene ['no rige', 'no se aplica', 'no le alcanza', 'puede recibir', 'puede adquirir']",,,
+O1,ABSTAIN,ABSTIENE,terminacion ABSTAIN no está en ['SUCCESS']; estado ABSTIENE != RESPONDE; faltan citas ['cc_art_220'],,,
+O6,ABSTAIN,ABSTIENE,terminacion ABSTAIN no está en ['SUCCESS']; estado ABSTIENE != RESPONDE; fecha None != 2026-11-02; faltan citas ['cc_art_183'],,,

@@ -1,0 +1,68 @@
+{
+ "fecha_utc": "2026-12-19T17:57:45Z",
+ "protocolo": "v2",
+ "reparacion_formato": true,
+ "run_tag": "v2_qwen2.5-0.5b",
+ "llm": "Qwen/Qwen2.5-0.5B-Instruct",
+ "llm_real": true,
+ "decoding": "greedy (do_sample=False)",
+ "max_output_tokens": 220,
+ "recuperador": {
+  "condicion": "C",
+  "denso": "intfloat/multilingual-e5-small + FAISS IndexFlatIP",
+  "reranker": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+  "passages": 2115,
+  "construccion_s": 111.9
+ },
+ "limites": {
+  "max_steps": 6,
+  "max_tool_calls": 4,
+  "max_invalid_outputs": 2,
+  "max_tool_errors": 2,
+  "no_progress_limit": 2,
+  "total_deadline_s": 300.0,
+  "max_input_tokens": 2200,
+  "max_output_tokens": 220,
+  "max_total_tokens": 16000,
+  "max_observation_chars": 1400,
+  "memory_token_budget": 350
+ },
+ "tool_timeout_s": {
+  "buscar_articulos": 20.0,
+  "leer_articulo": 2.0,
+  "computar_vencimiento": 2.0
+ },
+ "memoria": {
+  "top_k": 2,
+  "min_relevancia": 0.75,
+  "pesos": {
+   "relevancia": 0.7,
+   "recencia": 0.2,
+   "importancia": 0.1
+  }
+ },
+ "corpus_sha256": "1fd2de29146dfd400b35215d04f6abe10e1a1541a7264e64eb20b4a8105974c4",
+ "datos_sha256": {
+  "tasks.jsonl": "ea6b5b623841a029fecf6979df9aa8ad627bb7d3509344ec3f501eb9dd998d6e",
+  "expected_results.jsonl": "1170328a34bf35e79d5d18a68c667c863b977182ea57b42f4fc63316919bd5c8",
+  "memory_scenarios.jsonl": "7d096917d0becf8dc3e5520af2b3399b9f3e63d6aa1e5eb6e8bce044c160b5ab",
+  "versiones_corpus.json": "42e8d54d8ec21824db1534b5a385e8d1517aacbd1f8352426ac9f4f0789d4c09"
+ },
+ "preparacion_s": 114.0,
+ "condiciones": {
+  "B0": "Mismo LLM sin recuperación ni herramientas (closed-book), con el prompt closed-book del examen parcial.",
+  "B1": "RAG elegido en el examen parcial: condición C (denso + BM25 + RRF + Cross-Encoder), los 3 primeros artículos en el prompt RAG del parcial.",
+  "S0": "Sistema candidato congelado: workflow W0 de la PC3 (etiqueta pc3, commit 92efaaf, protocolo v2), el mismo que se conservó en la PC4 y se congeló en la PC5. Plan fijo: buscar_articulos(top_k=3), leer_articulo de los artículos indicados, computar_vencimiento si hay plazo, una respuesta del LLM, validador y una reparación.",
+  "A1": "S0 sin reranker: buscar_articulos usa la condición B del parcial (denso + BM25 + RRF) en lugar de la C. Todo lo demás igual.",
+  "A2": "S0 sin reparación: el validador sigue activo, pero la primera salida rechazada termina en INVALID_OUTPUT (max_invalid_outputs = 1), sin segunda llamada al LLM. La normalización determinista de formato (repair_decision) se mantiene porque no llama al modelo."
+ },
+ "limites_A2": {
+  "max_invalid_outputs": 1
+ },
+ "commit": "desconocido",
+ "modo": "real",
+ "tareas_sha256": "0e71af65ff77904ba7b058a7862626046324be2b68d627ab43ece1fa62f8b94f",
+ "protocolo_sha256": "1ec01fb026ad64b03b1833659b3635b077de8f314901ebeda29bb9d9a0a83023",
+ "perturbaciones_sha256": "fc318d6fb262b89c25cf62b4aa4b71fa1c937d12438c5a86a0da99aef91ffcd5",
+ "experimento": "todo"
+}

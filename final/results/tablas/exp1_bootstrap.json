@@ -1,0 +1,12 @@
+{
+ "diferencia_observada": 0.125,
+ "p2.5": 0.0,
+ "p97.5": 0.375,
+ "n_tareas": 8,
+ "remuestreos": 2000,
+ "semilla": 20261223,
+ "valores_distintos_de_la_diferencia": [
+  0.0,
+  1.0
+ ]
+}

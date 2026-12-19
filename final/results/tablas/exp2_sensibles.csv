@@ -1,0 +1,5 @@
+subconjunto,condicion,S,C_tokens,llm_calls
+"sensibles a A1 (F01, F02, F04)",S0,0/3 = 0.000,1093.7,1.67
+"sensibles a A1 (F01, F02, F04)",A1,0/3 = 0.000,1086.3,1.67
+"sensibles a A2 (F01, F02, F03, F04, F08, P02, O1, O6)",S0,0/8 = 0.000,1230.6,1.62
+"sensibles a A2 (F01, F02, F03, F04, F08, P02, O1, O6)",A2,0/8 = 0.000,754.6,1.0

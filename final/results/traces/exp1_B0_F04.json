@@ -1,0 +1,71 @@
+{
+ "resumen": {
+  "run_id": "3ad525b361",
+  "task_id": "F04",
+  "policy": "B0",
+  "stop_reason": "INVALID_OUTPUT",
+  "final": null,
+  "steps": 1,
+  "tool_calls": 0,
+  "tool_errors": 0,
+  "invalid_outputs": 1,
+  "repeated_actions": 0,
+  "format_repairs": 0,
+  "protocol": "parcial",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "prompt_tokens": 180,
+  "output_tokens": 45,
+  "latency_ms": 13371.5,
+  "observed_ids": [],
+  "plazo_result": null,
+  "busqueda_top3": [],
+  "llm_calls": 1,
+  "consultas_recuperador": 0,
+  "pares_reranker": 0,
+  "condicion": "B0",
+  "version_corpus": "v2_actual",
+  "evidencia_en_contexto": [],
+  "huella": "e956839ca887",
+  "intento": 1,
+  "clave": "exp1_B0_F04"
+ },
+ "trace": [
+  {
+   "step": 1,
+   "selected_tool": "generar_B0",
+   "arguments": {
+    "evidencia_top3": []
+   },
+   "llm_raw": "{\"respuesta\": \"no\", \"citas\": [\"el juez puede declarar de oficio la prescripción\", \"la caducidad es un concepto legal específico\"], \"abstencion\": false}",
+   "validacion_parcial": {
+    "json_valido": true,
+    "schema_valido": false,
+    "errores_schema": [
+     "citas/0: 'el juez puede declarar de oficio la prescripción' does not match '^cc_art_[0-9]+(_[A-Z])?$'",
+     "citas/1: 'la caducidad es un concepto legal específico' does not match '^cc_art_[0-9]+(_[A-Z])?$'"
+    ],
+    "respuesta": "no",
+    "citas": [
+     "el juez puede declarar de oficio la prescripción",
+     "la caducidad es un concepto legal específico"
+    ],
+    "abstencion": false,
+    "citas_fuera_de_contexto": [
+     "el juez puede declarar de oficio la prescripción",
+     "la caducidad es un concepto legal específico"
+    ],
+    "citas_en_contexto": false
+   },
+   "tokens": {
+    "prompt": 180,
+    "output": 45
+   },
+   "latency_ms": 13364.6,
+   "timing_recuperacion_ms": {},
+   "stop_reason": "INVALID_OUTPUT"
+  }
+ ],
+ "prompts": [
+  "INSTRUCCIÓN: Responde la pregunta sobre el Código Civil peruano con tu propio conocimiento. No se entrega evidencia.\n\nREGLAS:\n- No tienes artículos para citar: \"citas\" debe ser una lista vacía.\n- Si no sabes la respuesta, usa \"abstencion\": true y explícalo en \"respuesta\".\n\nFORMATO DE SALIDA: un solo objeto JSON, sin texto adicional:\n{\"respuesta\": \"texto breve\", \"citas\": [], \"abstencion\": false}\n\nPREGUNTA: ¿Puede el juez declarar de oficio la prescripción? ¿Y la caducidad?\n"
+ ]
+}

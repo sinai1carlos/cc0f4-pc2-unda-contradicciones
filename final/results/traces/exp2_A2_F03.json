@@ -1,0 +1,136 @@
+{
+ "resumen": {
+  "run_id": "917d94c064",
+  "task_id": "F03",
+  "policy": "A2",
+  "version_corpus": "v2_actual",
+  "fault": "ninguna",
+  "stop_reason": "INVALID_OUTPUT",
+  "final": null,
+  "steps": 3,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "invalid_outputs": 1,
+  "repeated_actions": 0,
+  "format_repairs": 0,
+  "protocol": "v2",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "prompt_tokens": 822,
+  "output_tokens": 75,
+  "latency_ms": 40416.6,
+  "observed_ids": [
+   "cc_art_1135",
+   "cc_art_1670",
+   "cc_art_1136"
+  ],
+  "memory_ids_in_context": [],
+  "plazo_result": null,
+  "busqueda_top3": [
+   "cc_art_1135",
+   "cc_art_1670",
+   "cc_art_1136"
+  ],
+  "llm_calls": 1,
+  "consultas_recuperador": 1,
+  "pares_reranker": 20,
+  "condicion": "A2",
+  "evidencia_en_contexto": [
+   "cc_art_1135",
+   "cc_art_1670",
+   "cc_art_1136"
+  ],
+  "huella": "88a1b133a3ae",
+  "intento": 1,
+  "clave": "exp2_A2_F03"
+ },
+ "trace": [
+  {
+   "format_repairs": [],
+   "run_id": "917d94c064",
+   "task_id": "F03",
+   "policy": "A2",
+   "step": 1,
+   "selected_tool": "buscar_articulos",
+   "arguments": {
+    "consulta": "Un propietario se obligó a entregar el mismo inmueble a dos compradores. El primero tiene un título de fecha anterior que no inscribió; el segundo, de buena fe, inscribió primero su título. Según el artículo 1135, ¿a cuál de los dos se prefiere?",
+    "top_k": 3
+   },
+   "motivo": "plan fijo: paso 1",
+   "decision_valid": true,
+   "observation_status": "ok",
+   "state_updated": true,
+   "tokens": {
+    "prompt": 0,
+    "output": 0
+   },
+   "latency_ms": 2146.6,
+   "stop_reason": null,
+   "error_kind": null,
+   "error_code": null,
+   "tool_attempts": 1,
+   "new_ids": [
+    "cc_art_1135",
+    "cc_art_1670",
+    "cc_art_1136"
+   ],
+   "llm_raw": "",
+   "tool_latency_ms": 2146.6
+  },
+  {
+   "format_repairs": [],
+   "run_id": "917d94c064",
+   "task_id": "F03",
+   "policy": "A2",
+   "step": 2,
+   "selected_tool": "leer_articulo",
+   "arguments": {
+    "articulo": "1135"
+   },
+   "motivo": "plan fijo: artículo indicado en la entrada",
+   "decision_valid": true,
+   "observation_status": "ok",
+   "state_updated": true,
+   "tokens": {
+    "prompt": 0,
+    "output": 0
+   },
+   "latency_ms": 0.8,
+   "stop_reason": null,
+   "error_kind": null,
+   "error_code": null,
+   "tool_attempts": 1,
+   "new_ids": [],
+   "llm_raw": "",
+   "tool_latency_ms": 0.8
+  },
+  {
+   "format_repairs": [],
+   "run_id": "917d94c064",
+   "task_id": "F03",
+   "policy": "A2",
+   "step": 3,
+   "selected_tool": "responder",
+   "arguments": {
+    "estado": "NO_APLICA",
+    "relacion": "NO_APLICA",
+    "respuesta": "La respuesta depende del artículo y la regla específica aplicable. Sin embargo, generalmente se aplica cuando hay múltiples acreedores y el deudor se obligó a entregar el inmueble.",
+    "citas": []
+   },
+   "motivo": null,
+   "decision_valid": false,
+   "observation_status": null,
+   "state_updated": false,
+   "tokens": {
+    "prompt": 822,
+    "output": 75
+   },
+   "latency_ms": 38262.8,
+   "stop_reason": "INVALID_OUTPUT",
+   "rejection": "estado inválido: 'NO_APLICA'",
+   "llm_raw": "{\"estado\": \"NO_APLICA\", \"relacion\": \"NO_APLICA\", \"respuesta\": \"La respuesta depende del artículo y la regla específica aplicable. Sin embargo, generalmente se aplica cuando hay múltiples acreedores y el deudor se obligó a entregar el inmueble.\", \"citas\": []}"
+  }
+ ],
+ "prompts": [
+  "TAREA: Un propietario se obligó a entregar el mismo inmueble a dos compradores. El primero tiene un título de fecha anterior que no inscribió; el segundo, de buena fe, inscribió primero su título. Según el artículo 1135, ¿a cuál de los dos se prefiere?\nARTÍCULOS INDICADOS: 1135\nDATOS DE PLAZO: no\nOBSERVACIONES:\n[buscar_articulos {\"consulta\": \"Un propietario se obligó a entregar el mismo inmueble a dos compradores. El primero tiene un título de fecha anterior que no inscribió; el segundo, de buena fe, inscribió primero su título. Según el artículo 1135, ¿a cuál de los dos se prefiere?\", \"top_k\": 3}] cc_art_1135: Cuando el bien es inmueble y concurren diversos acreedores a quienes el mismo deudor se ha obligado a entregarlo, se prefiere al acreedor de buena fe cuyo título ha sido primeramente inscrito o, en defecto de inscripción | cc_art_1670: Cuando se arrienda un mismo bien a dos o más personas, se prefiere al arrendatario de buena fe cuyo título ha sido primeramente inscrito o, en defecto de inscripción, al que ha empezado a poseerlo. Si ninguno ha empezado | cc_art_1136: Si el bien cierto que debe entregarse es mueble y lo reclamasen diversos acreedores a quienes el mismo deudor se hubiese obligado a entregarlo, será preferido el acreedor de buena fe a quien el deudor hizo tradición de é\n[leer_articulo {\"articulo\": \"1135\"}] cc_art_1135 [VIGENTE] remite a: ninguna. Texto: Cuando el bien es inmueble y concurren diversos acreedores a quienes el mismo deudor se ha obligado a entregarlo, se prefiere al acreedor de buena fe cuyo título ha sido primeramente inscrito o, en defecto de inscripción, al acreedor cuyo título sea de fecha anterior. Se prefiere, en este último caso, el título que conste de documento de fecha cierta más antigua.\nRedacta la RESPUESTA FINAL usando solo las OBSERVACIONES. Devuelve solo un objeto JSON con estos cuatro campos:\n- \"estado\": \"RESPONDE\" o \"ABSTIENE\"\n- \"relacion\": \"REGLA_EXCEPCION\", \"CONTRADICCION\", \"COMPLEMENTARIAS\" o \"NO_APLICA\"\n- \"respuesta\": texto breve, nunca vacío\n- \"citas\": lista de identificadores cc_art_N tomados de las OBSERVACIONES; con \"RESPONDE\" lleva al menos uno\n\nEjemplo (artículo ilustrativo):\n{\"estado\": \"RESPONDE\", \"relacion\": \"NO_APLICA\", \"respuesta\": \"El contrato es el acuerdo de dos o más partes para crear, regular, modificar o extinguir una relación jurídica patrimonial.\", \"citas\": [\"cc_art_1351\"]}\n\nReglas: no escribas fechas, la fecha la calculó la herramienta; si la única base es un artículo NO VIGENTE, si una herramienta falló o si la evidencia no responde la pregunta, usa \"ABSTIENE\" y explica el motivo en \"respuesta\".\n"
+ ]
+}

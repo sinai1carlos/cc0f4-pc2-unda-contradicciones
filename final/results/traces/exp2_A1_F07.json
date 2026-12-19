@@ -1,0 +1,150 @@
+{
+ "resumen": {
+  "run_id": "256d342bd8",
+  "task_id": "F07",
+  "policy": "A1",
+  "version_corpus": "v2_actual",
+  "fault": "ninguna",
+  "stop_reason": "ABSTAIN",
+  "final": {
+   "estado": "ABSTIENE",
+   "relacion": "NO_APLICA",
+   "respuesta": "No hay información relevante sobre cuánto cobra la SUNARP por inscribir la compraventa de un inmueble.",
+   "citas": [],
+   "fecha_vencimiento": null,
+   "memorias_usadas": []
+  },
+  "steps": 3,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "invalid_outputs": 1,
+  "repeated_actions": 0,
+  "format_repairs": 0,
+  "protocol": "v2",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "prompt_tokens": 1048,
+  "output_tokens": 122,
+  "latency_ms": 52701.3,
+  "observed_ids": [
+   "cc_art_1566",
+   "cc_art_1093",
+   "cc_art_1092"
+  ],
+  "memory_ids_in_context": [],
+  "plazo_result": null,
+  "busqueda_top3": [
+   "cc_art_1566",
+   "cc_art_1093",
+   "cc_art_1092"
+  ],
+  "llm_calls": 2,
+  "consultas_recuperador": 1,
+  "pares_reranker": 0,
+  "condicion": "A1",
+  "evidencia_en_contexto": [
+   "cc_art_1566",
+   "cc_art_1093",
+   "cc_art_1092"
+  ],
+  "huella": "c424829592d4",
+  "intento": 1,
+  "clave": "exp2_A1_F07"
+ },
+ "trace": [
+  {
+   "format_repairs": [],
+   "run_id": "256d342bd8",
+   "task_id": "F07",
+   "policy": "A1",
+   "step": 1,
+   "selected_tool": "buscar_articulos",
+   "arguments": {
+    "consulta": "¿Cuánto cobra la SUNARP por inscribir la compraventa de un inmueble?",
+    "top_k": 3
+   },
+   "motivo": "plan fijo: paso 1",
+   "decision_valid": true,
+   "observation_status": "ok",
+   "state_updated": true,
+   "tokens": {
+    "prompt": 0,
+    "output": 0
+   },
+   "latency_ms": 93.1,
+   "stop_reason": null,
+   "error_kind": null,
+   "error_code": null,
+   "tool_attempts": 1,
+   "new_ids": [
+    "cc_art_1566",
+    "cc_art_1093",
+    "cc_art_1092"
+   ],
+   "llm_raw": "",
+   "tool_latency_ms": 93.1
+  },
+  {
+   "format_repairs": [],
+   "run_id": "256d342bd8",
+   "task_id": "F07",
+   "policy": "A1",
+   "step": 2,
+   "selected_tool": "responder",
+   "arguments": {
+    "estado": "NO_APLICA",
+    "relacion": "NO_APLICA",
+    "respuesta": "No hay información relevante en las observaciones proporcionadas sobre cuánto cobra la SUNARP por inscribir la compraventa de un inmueble.",
+    "citas": []
+   },
+   "motivo": null,
+   "decision_valid": false,
+   "observation_status": null,
+   "state_updated": false,
+   "tokens": {
+    "prompt": 512,
+    "output": 64
+   },
+   "latency_ms": 26416.1,
+   "stop_reason": null,
+   "rejection": "estado inválido: 'NO_APLICA'",
+   "llm_raw": "{\"estado\": \"NO_APLICA\", \"relacion\": \"NO_APLICA\", \"respuesta\": \"No hay información relevante en las observaciones proporcionadas sobre cuánto cobra la SUNARP por inscribir la compraventa de un inmueble.\", \"citas\": []}"
+  },
+  {
+   "format_repairs": [],
+   "run_id": "256d342bd8",
+   "task_id": "F07",
+   "policy": "A1",
+   "step": 3,
+   "selected_tool": "responder",
+   "arguments": {
+    "estado": "ABSTIENE",
+    "relacion": "NO_APLICA",
+    "respuesta": "No hay información relevante sobre cuánto cobra la SUNARP por inscribir la compraventa de un inmueble.",
+    "citas": []
+   },
+   "motivo": "plan fijo: respuesta final",
+   "decision_valid": true,
+   "observation_status": null,
+   "state_updated": false,
+   "tokens": {
+    "prompt": 536,
+    "output": 58
+   },
+   "latency_ms": 26180.2,
+   "stop_reason": "ABSTAIN",
+   "llm_raw": "{\"estado\": \"ABSTIENE\", \"relacion\": \"NO_APLICA\", \"respuesta\": \"No hay información relevante sobre cuánto cobra la SUNARP por inscribir la compraventa de un inmueble.\", \"citas\": []}",
+   "final": {
+    "estado": "ABSTIENE",
+    "relacion": "NO_APLICA",
+    "respuesta": "No hay información relevante sobre cuánto cobra la SUNARP por inscribir la compraventa de un inmueble.",
+    "citas": [],
+    "fecha_vencimiento": null,
+    "memorias_usadas": []
+   }
+  }
+ ],
+ "prompts": [
+  "TAREA: ¿Cuánto cobra la SUNARP por inscribir la compraventa de un inmueble?\nARTÍCULOS INDICADOS: ninguno\nDATOS DE PLAZO: no\nOBSERVACIONES:\n[buscar_articulos {\"consulta\": \"¿Cuánto cobra la SUNARP por inscribir la compraventa de un inmueble?\", \"top_k\": 3}] cc_art_1566: Los contratos de compraventa a plazos de bienes muebles inscritos en el registro correspondiente se rigen por la ley de la materia. | cc_art_1093: La renta del inmueble se aplica al pago de los intereses y gastos, y el saldo al capital. | cc_art_1092: El contrato se otorgará por escritura pública, bajo sanción de nulidad, expresando la renta del inmueble y el interés que se pacte.\nRedacta la RESPUESTA FINAL usando solo las OBSERVACIONES. Devuelve solo un objeto JSON con estos cuatro campos:\n- \"estado\": \"RESPONDE\" o \"ABSTIENE\"\n- \"relacion\": \"REGLA_EXCEPCION\", \"CONTRADICCION\", \"COMPLEMENTARIAS\" o \"NO_APLICA\"\n- \"respuesta\": texto breve, nunca vacío\n- \"citas\": lista de identificadores cc_art_N tomados de las OBSERVACIONES; con \"RESPONDE\" lleva al menos uno\n\nEjemplo (artículo ilustrativo):\n{\"estado\": \"RESPONDE\", \"relacion\": \"NO_APLICA\", \"respuesta\": \"El contrato es el acuerdo de dos o más partes para crear, regular, modificar o extinguir una relación jurídica patrimonial.\", \"citas\": [\"cc_art_1351\"]}\n\nReglas: no escribas fechas, la fecha la calculó la herramienta; si la única base es un artículo NO VIGENTE, si una herramienta falló o si la evidencia no responde la pregunta, usa \"ABSTIENE\" y explica el motivo en \"respuesta\".\n",
+  "TAREA: ¿Cuánto cobra la SUNARP por inscribir la compraventa de un inmueble?\nARTÍCULOS INDICADOS: ninguno\nDATOS DE PLAZO: no\nOBSERVACIONES:\n[buscar_articulos {\"consulta\": \"¿Cuánto cobra la SUNARP por inscribir la compraventa de un inmueble?\", \"top_k\": 3}] cc_art_1566: Los contratos de compraventa a plazos de bienes muebles inscritos en el registro correspondiente se rigen por la ley de la materia. | cc_art_1093: La renta del inmueble se aplica al pago de los intereses y gastos, y el saldo al capital. | cc_art_1092: El contrato se otorgará por escritura pública, bajo sanción de nulidad, expresando la renta del inmueble y el interés que se pacte.\nRECHAZO DEL VALIDADOR: estado inválido: 'NO_APLICA'. Corrige la respuesta.\nRedacta la RESPUESTA FINAL usando solo las OBSERVACIONES. Devuelve solo un objeto JSON con estos cuatro campos:\n- \"estado\": \"RESPONDE\" o \"ABSTIENE\"\n- \"relacion\": \"REGLA_EXCEPCION\", \"CONTRADICCION\", \"COMPLEMENTARIAS\" o \"NO_APLICA\"\n- \"respuesta\": texto breve, nunca vacío\n- \"citas\": lista de identificadores cc_art_N tomados de las OBSERVACIONES; con \"RESPONDE\" lleva al menos uno\n\nEjemplo (artículo ilustrativo):\n{\"estado\": \"RESPONDE\", \"relacion\": \"NO_APLICA\", \"respuesta\": \"El contrato es el acuerdo de dos o más partes para crear, regular, modificar o extinguir una relación jurídica patrimonial.\", \"citas\": [\"cc_art_1351\"]}\n\nReglas: no escribas fechas, la fecha la calculó la herramienta; si la única base es un artículo NO VIGENTE, si una herramienta falló o si la evidencia no responde la pregunta, usa \"ABSTIENE\" y explica el motivo en \"respuesta\".\n"
+ ]
+}

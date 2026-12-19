@@ -1,0 +1,150 @@
+{
+ "resumen": {
+  "run_id": "73c187b235",
+  "task_id": "O1",
+  "policy": "A1",
+  "version_corpus": "v2_actual",
+  "fault": "ninguna",
+  "stop_reason": "ABSTAIN",
+  "final": {
+   "estado": "ABSTIENE",
+   "relacion": "NO_APLICA",
+   "respuesta": "La nulidad a que se refiere el artículo 219 puede ser alegada por quienes tengan interés o por el Ministerio Público.",
+   "citas": [],
+   "fecha_vencimiento": null,
+   "memorias_usadas": []
+  },
+  "steps": 3,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "invalid_outputs": 0,
+  "repeated_actions": 0,
+  "format_repairs": 0,
+  "protocol": "v2",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "prompt_tokens": 717,
+  "output_tokens": 62,
+  "latency_ms": 35954.0,
+  "observed_ids": [
+   "cc_art_220",
+   "cc_art_229",
+   "cc_art_219"
+  ],
+  "memory_ids_in_context": [],
+  "plazo_result": null,
+  "busqueda_top3": [
+   "cc_art_220",
+   "cc_art_229",
+   "cc_art_219"
+  ],
+  "llm_calls": 1,
+  "consultas_recuperador": 1,
+  "pares_reranker": 0,
+  "condicion": "A1",
+  "evidencia_en_contexto": [
+   "cc_art_220",
+   "cc_art_229",
+   "cc_art_219"
+  ],
+  "huella": "d030f43af711",
+  "intento": 1,
+  "clave": "exp2_A1_O1"
+ },
+ "trace": [
+  {
+   "format_repairs": [],
+   "run_id": "73c187b235",
+   "task_id": "O1",
+   "policy": "A1",
+   "step": 1,
+   "selected_tool": "buscar_articulos",
+   "arguments": {
+    "consulta": "Según el artículo 220, ¿quiénes pueden alegar la nulidad del acto jurídico a que se refiere el artículo 219?",
+    "top_k": 3
+   },
+   "motivo": "plan fijo: paso 1",
+   "decision_valid": true,
+   "observation_status": "ok",
+   "state_updated": true,
+   "tokens": {
+    "prompt": 0,
+    "output": 0
+   },
+   "latency_ms": 114.5,
+   "stop_reason": null,
+   "error_kind": null,
+   "error_code": null,
+   "tool_attempts": 1,
+   "new_ids": [
+    "cc_art_220",
+    "cc_art_229",
+    "cc_art_219"
+   ],
+   "llm_raw": "",
+   "tool_latency_ms": 114.5
+  },
+  {
+   "format_repairs": [],
+   "run_id": "73c187b235",
+   "task_id": "O1",
+   "policy": "A1",
+   "step": 2,
+   "selected_tool": "leer_articulo",
+   "arguments": {
+    "articulo": "220"
+   },
+   "motivo": "plan fijo: artículo indicado en la entrada",
+   "decision_valid": true,
+   "observation_status": "ok",
+   "state_updated": true,
+   "tokens": {
+    "prompt": 0,
+    "output": 0
+   },
+   "latency_ms": 0.4,
+   "stop_reason": null,
+   "error_kind": null,
+   "error_code": null,
+   "tool_attempts": 1,
+   "new_ids": [],
+   "llm_raw": "",
+   "tool_latency_ms": 0.4
+  },
+  {
+   "format_repairs": [],
+   "run_id": "73c187b235",
+   "task_id": "O1",
+   "policy": "A1",
+   "step": 3,
+   "selected_tool": "responder",
+   "arguments": {
+    "estado": "ABSTIENE",
+    "relacion": "NO_APLICA",
+    "respuesta": "La nulidad a que se refiere el artículo 219 puede ser alegada por quienes tengan interés o por el Ministerio Público.",
+    "citas": []
+   },
+   "motivo": "plan fijo: respuesta final",
+   "decision_valid": true,
+   "observation_status": null,
+   "state_updated": false,
+   "tokens": {
+    "prompt": 717,
+    "output": 62
+   },
+   "latency_ms": 35826.7,
+   "stop_reason": "ABSTAIN",
+   "llm_raw": "{\"estado\": \"ABSTIENE\", \"relacion\": \"NO_APLICA\", \"respuesta\": \"La nulidad a que se refiere el artículo 219 puede ser alegada por quienes tengan interés o por el Ministerio Público.\", \"citas\": []}",
+   "final": {
+    "estado": "ABSTIENE",
+    "relacion": "NO_APLICA",
+    "respuesta": "La nulidad a que se refiere el artículo 219 puede ser alegada por quienes tengan interés o por el Ministerio Público.",
+    "citas": [],
+    "fecha_vencimiento": null,
+    "memorias_usadas": []
+   }
+  }
+ ],
+ "prompts": [
+  "TAREA: Según el artículo 220, ¿quiénes pueden alegar la nulidad del acto jurídico a que se refiere el artículo 219?\nARTÍCULOS INDICADOS: 220\nDATOS DE PLAZO: no\nOBSERVACIONES:\n[buscar_articulos {\"consulta\": \"Según el artículo 220, ¿quiénes pueden alegar la nulidad del acto jurídico a que se refiere el artículo 219?\", \"top_k\": 3}] cc_art_220: La nulidad a que se refiere el artículo 219 puede ser alegada por quienes tengan interés o por el Ministerio Público.\nPuede ser declarada de oficio por el juez cuando resulte manifiesta.\nNo puede subsanarse por la confir | cc_art_229: Si el incapaz ha procedido de mala fe ocultando su incapacidad para inducir a la celebración del acto, ni él, ni sus herederos o cesionarios, pueden alegar la nulidad. | cc_art_219: El acto jurídico es nulo:\n1.- Cuando falta la manifestación de voluntad del agente.\n2.- Cuando se haya practicado por persona absolutamente incapaz, salvo lo dispuesto en el artículo 1358.\n3.- Cuando su objeto es física \n[leer_articulo {\"articulo\": \"220\"}] cc_art_220 [VIGENTE] remite a: cc_art_219. Texto: La nulidad a que se refiere el artículo 219 puede ser alegada por quienes tengan interés o por el Ministerio Público.\nPuede ser declarada de oficio por el juez cuando resulte manifiesta.\nNo puede subsanarse por la confirmación.\nRedacta la RESPUESTA FINAL usando solo las OBSERVACIONES. Devuelve solo un objeto JSON con estos cuatro campos:\n- \"estado\": \"RESPONDE\" o \"ABSTIENE\"\n- \"relacion\": \"REGLA_EXCEPCION\", \"CONTRADICCION\", \"COMPLEMENTARIAS\" o \"NO_APLICA\"\n- \"respuesta\": texto breve, nunca vacío\n- \"citas\": lista de identificadores cc_art_N tomados de las OBSERVACIONES; con \"RESPONDE\" lleva al menos uno\n\nEjemplo (artículo ilustrativo):\n{\"estado\": \"RESPONDE\", \"relacion\": \"NO_APLICA\", \"respuesta\": \"El contrato es el acuerdo de dos o más partes para crear, regular, modificar o extinguir una relación jurídica patrimonial.\", \"citas\": [\"cc_art_1351\"]}\n\nReglas: no escribas fechas, la fecha la calculó la herramienta; si la única base es un artículo NO VIGENTE, si una herramienta falló o si la evidencia no responde la pregunta, usa \"ABSTIENE\" y explica el motivo en \"respuesta\".\n"
+ ]
+}

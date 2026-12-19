@@ -1,0 +1,13 @@
+task_id,S0,B1,tokens_S0,tokens_B1,resultado
+F01,0,0,686,498,empate
+F02,0,0,1387,628,empate
+F03,0,0,1807,696,empate
+F04,0,0,1208,430,empate
+F05,1,1,1260,487,empate
+F06,1,0,1185,461,S0 mejora
+F07,1,1,1176,431,empate
+F08,0,0,1599,740,empate
+P02,0,0,797,897,empate
+P07,1,0,1214,443,S0 mejora
+O1,0,0,790,634,empate
+O6,0,0,1571,687,empate

@@ -1,0 +1,68 @@
+{
+ "resumen": {
+  "run_id": "cf10972865",
+  "task_id": "F01",
+  "policy": "B0",
+  "stop_reason": "INVALID_OUTPUT",
+  "final": null,
+  "steps": 1,
+  "tool_calls": 0,
+  "tool_errors": 0,
+  "invalid_outputs": 1,
+  "repeated_actions": 0,
+  "format_repairs": 0,
+  "protocol": "parcial",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "prompt_tokens": 181,
+  "output_tokens": 27,
+  "latency_ms": 19906.9,
+  "observed_ids": [],
+  "plazo_result": null,
+  "busqueda_top3": [],
+  "llm_calls": 1,
+  "consultas_recuperador": 0,
+  "pares_reranker": 0,
+  "condicion": "B0",
+  "version_corpus": "v2_actual",
+  "evidencia_en_contexto": [],
+  "huella": "e956839ca887",
+  "intento": 1,
+  "clave": "exp1_B0_F01"
+ },
+ "trace": [
+  {
+   "step": 1,
+   "selected_tool": "generar_B0",
+   "arguments": {
+    "evidencia_top3": []
+   },
+   "llm_raw": "{\"respuesta\": \"la persona causante\", \"citas\": [\"La persona causante\"], \"abstencion\": false}",
+   "validacion_parcial": {
+    "json_valido": true,
+    "schema_valido": false,
+    "errores_schema": [
+     "citas/0: 'La persona causante' does not match '^cc_art_[0-9]+(_[A-Z])?$'"
+    ],
+    "respuesta": "la persona causante",
+    "citas": [
+     "La persona causante"
+    ],
+    "abstencion": false,
+    "citas_fuera_de_contexto": [
+     "La persona causante"
+    ],
+    "citas_en_contexto": false
+   },
+   "tokens": {
+    "prompt": 181,
+    "output": 27
+   },
+   "latency_ms": 19855.4,
+   "timing_recuperacion_ms": {},
+   "stop_reason": "INVALID_OUTPUT"
+  }
+ ],
+ "prompts": [
+  "INSTRUCCIÓN: Responde la pregunta sobre el Código Civil peruano con tu propio conocimiento. No se entrega evidencia.\n\nREGLAS:\n- No tienes artículos para citar: \"citas\" debe ser una lista vacía.\n- Si no sabes la respuesta, usa \"abstencion\": true y explícalo en \"respuesta\".\n\nFORMATO DE SALIDA: un solo objeto JSON, sin texto adicional:\n{\"respuesta\": \"texto breve\", \"citas\": [], \"abstencion\": false}\n\nPREGUNTA: ¿Quién debe probar que no hubo dolo ni culpa cuando una persona causa un daño a otra?\n"
+ ]
+}

@@ -1,0 +1,200 @@
+{
+ "resumen": {
+  "run_id": "cfb5d6e744",
+  "task_id": "F08",
+  "policy": "S0",
+  "version_corpus": "v2_actual",
+  "fault": "ninguna",
+  "stop_reason": "ABSTAIN",
+  "final": {
+   "estado": "ABSTIENE",
+   "relacion": "NO_APLICA",
+   "respuesta": "No se proporciona información sobre el contrato específico para responder a esta consulta.",
+   "citas": [],
+   "fecha_vencimiento": null,
+   "memorias_usadas": []
+  },
+  "steps": 4,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "invalid_outputs": 1,
+  "repeated_actions": 0,
+  "format_repairs": 0,
+  "protocol": "v2",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "prompt_tokens": 1482,
+  "output_tokens": 117,
+  "latency_ms": 84001.1,
+  "observed_ids": [
+   "cc_art_1656",
+   "cc_art_1697",
+   "cc_art_1365",
+   "cc_art_183"
+  ],
+  "memory_ids_in_context": [],
+  "plazo_result": {
+   "fecha_vencimiento": "2026-12-16",
+   "fecha_vencimiento_nominal": "2026-12-16",
+   "dia_semana_vencimiento": "miércoles",
+   "dias_inhabiles_saltados": 6,
+   "reglas_aplicadas": [
+    "art. 183 inc. 1: plazo por días hábiles, establecido por la ley o el acto",
+    "art. 183 inc. 4: excluye el día inicial e incluye el día del vencimiento"
+   ],
+   "fundamento": [
+    "cc_art_183"
+   ],
+   "argumentos_completos": {
+    "fecha_inicio": "2026-11-30",
+    "cantidad": 10,
+    "unidad": "dias",
+    "computo_dias": "habiles",
+    "naturaleza": "general"
+   }
+  },
+  "busqueda_top3": [
+   "cc_art_1656",
+   "cc_art_1697",
+   "cc_art_1365"
+  ],
+  "llm_calls": 2,
+  "consultas_recuperador": 1,
+  "pares_reranker": 20,
+  "condicion": "S0",
+  "evidencia_en_contexto": [
+   "cc_art_1656",
+   "cc_art_1697",
+   "cc_art_1365",
+   "cc_art_183"
+  ],
+  "huella": "d6d8045fd2bc",
+  "intento": 2,
+  "clave": "exp3_conf_S0_F08_intento2"
+ },
+ "trace": [
+  {
+   "format_repairs": [],
+   "run_id": "cfb5d6e744",
+   "task_id": "F08",
+   "policy": "S0",
+   "step": 1,
+   "selected_tool": "buscar_articulos",
+   "arguments": {
+    "consulta": "Un contrato fija un plazo de 10 días hábiles contado desde el 30 de noviembre de 2026. ¿Cuándo vence?",
+    "top_k": 3
+   },
+   "motivo": "plan fijo: paso 1",
+   "decision_valid": true,
+   "observation_status": "ok",
+   "state_updated": true,
+   "tokens": {
+    "prompt": 0,
+    "output": 0
+   },
+   "latency_ms": 3926.8,
+   "stop_reason": null,
+   "error_kind": null,
+   "error_code": null,
+   "tool_attempts": 1,
+   "new_ids": [
+    "cc_art_1656",
+    "cc_art_1697",
+    "cc_art_1365"
+   ],
+   "llm_raw": "",
+   "tool_latency_ms": 3926.8
+  },
+  {
+   "format_repairs": [],
+   "run_id": "cfb5d6e744",
+   "task_id": "F08",
+   "policy": "S0",
+   "step": 2,
+   "selected_tool": "computar_vencimiento",
+   "arguments": {
+    "naturaleza": "general"
+   },
+   "motivo": "plan fijo: regla de palabra clave -> general",
+   "decision_valid": true,
+   "observation_status": "ok",
+   "state_updated": true,
+   "tokens": {
+    "prompt": 0,
+    "output": 0
+   },
+   "latency_ms": 35.6,
+   "stop_reason": null,
+   "error_kind": null,
+   "error_code": null,
+   "tool_attempts": 1,
+   "new_ids": [
+    "cc_art_183"
+   ],
+   "llm_raw": "",
+   "tool_latency_ms": 35.6
+  },
+  {
+   "format_repairs": [],
+   "run_id": "cfb5d6e744",
+   "task_id": "F08",
+   "policy": "S0",
+   "step": 3,
+   "selected_tool": "responder",
+   "arguments": {
+    "estado": "NO_APLICA",
+    "relacion": "NO_APLICA",
+    "respuesta": "No existe información relevante sobre el plazo de devolución de un contrato fijo de 10 días hábiles contado desde el 30 de noviembre de 2026.",
+    "citas": []
+   },
+   "motivo": null,
+   "decision_valid": false,
+   "observation_status": null,
+   "state_updated": false,
+   "tokens": {
+    "prompt": 729,
+    "output": 72
+   },
+   "latency_ms": 43336.5,
+   "stop_reason": null,
+   "rejection": "estado inválido: 'NO_APLICA'",
+   "llm_raw": "{\"estado\": \"NO_APLICA\", \"relacion\": \"NO_APLICA\", \"respuesta\": \"No existe información relevante sobre el plazo de devolución de un contrato fijo de 10 días hábiles contado desde el 30 de noviembre de 2026.\", \"citas\": []}"
+  },
+  {
+   "format_repairs": [],
+   "run_id": "cfb5d6e744",
+   "task_id": "F08",
+   "policy": "S0",
+   "step": 4,
+   "selected_tool": "responder",
+   "arguments": {
+    "estado": "ABSTIENE",
+    "relacion": "NO_APLICA",
+    "respuesta": "No se proporciona información sobre el contrato específico para responder a esta consulta.",
+    "citas": []
+   },
+   "motivo": "plan fijo: respuesta final",
+   "decision_valid": true,
+   "observation_status": null,
+   "state_updated": false,
+   "tokens": {
+    "prompt": 753,
+    "output": 45
+   },
+   "latency_ms": 36681.2,
+   "stop_reason": "ABSTAIN",
+   "llm_raw": "{\"estado\": \"ABSTIENE\", \"relacion\": \"NO_APLICA\", \"respuesta\": \"No se proporciona información sobre el contrato específico para responder a esta consulta.\", \"citas\": []}",
+   "final": {
+    "estado": "ABSTIENE",
+    "relacion": "NO_APLICA",
+    "respuesta": "No se proporciona información sobre el contrato específico para responder a esta consulta.",
+    "citas": [],
+    "fecha_vencimiento": null,
+    "memorias_usadas": []
+   }
+  }
+ ],
+ "prompts": [
+  "TAREA: Un contrato fija un plazo de 10 días hábiles contado desde el 30 de noviembre de 2026. ¿Cuándo vence?\nARTÍCULOS INDICADOS: ninguno\nDATOS DE PLAZO: sí (10 dias, cómputo habiles, desde 2026-11-30)\nOBSERVACIONES:\n[buscar_articulos {\"consulta\": \"Un contrato fija un plazo de 10 días hábiles contado desde el 30 de noviembre de 2026. ¿Cuándo vence?\", \"top_k\": 3}] cc_art_1656: Cuando no se ha fijado plazo para la devolución ni éste resulta de las circunstancias, se entiende que es de treinta días contados desde la entrega. | cc_art_1697: El contrato de arrendamiento puede resolverse:\n1.- Si el arrendatario no ha pagado la renta del mes anterior y se vence otro mes y además quince días. Si la renta se pacta por períodos mayores, basta el vencimiento de un | cc_art_1365: En los contratos de ejecución continuada que no tengan plazo convencional o legal determinado, cualquiera de las partes puede ponerle fin mediante aviso previo remitido por la vía notarial con una anticipación no menor d\n[computar_vencimiento {\"naturaleza\": \"general\"}] vence 2026-12-16 (miércoles); reglas: art. 183 inc. 1: plazo por días hábiles, establecido por la ley o el acto; art. 183 inc. 4: excluye el día inicial e incluye el día del vencimiento; fundamento: cc_art_183\nRedacta la RESPUESTA FINAL usando solo las OBSERVACIONES. Devuelve solo un objeto JSON con estos cuatro campos:\n- \"estado\": \"RESPONDE\" o \"ABSTIENE\"\n- \"relacion\": \"REGLA_EXCEPCION\", \"CONTRADICCION\", \"COMPLEMENTARIAS\" o \"NO_APLICA\"\n- \"respuesta\": texto breve, nunca vacío\n- \"citas\": lista de identificadores cc_art_N tomados de las OBSERVACIONES; con \"RESPONDE\" lleva al menos uno\n\nEjemplo (artículo ilustrativo):\n{\"estado\": \"RESPONDE\", \"relacion\": \"NO_APLICA\", \"respuesta\": \"El contrato es el acuerdo de dos o más partes para crear, regular, modificar o extinguir una relación jurídica patrimonial.\", \"citas\": [\"cc_art_1351\"]}\n\nReglas: no escribas fechas, la fecha la calculó la herramienta; si la única base es un artículo NO VIGENTE, si una herramienta falló o si la evidencia no responde la pregunta, usa \"ABSTIENE\" y explica el motivo en \"respuesta\".\n",
+  "TAREA: Un contrato fija un plazo de 10 días hábiles contado desde el 30 de noviembre de 2026. ¿Cuándo vence?\nARTÍCULOS INDICADOS: ninguno\nDATOS DE PLAZO: sí (10 dias, cómputo habiles, desde 2026-11-30)\nOBSERVACIONES:\n[buscar_articulos {\"consulta\": \"Un contrato fija un plazo de 10 días hábiles contado desde el 30 de noviembre de 2026. ¿Cuándo vence?\", \"top_k\": 3}] cc_art_1656: Cuando no se ha fijado plazo para la devolución ni éste resulta de las circunstancias, se entiende que es de treinta días contados desde la entrega. | cc_art_1697: El contrato de arrendamiento puede resolverse:\n1.- Si el arrendatario no ha pagado la renta del mes anterior y se vence otro mes y además quince días. Si la renta se pacta por períodos mayores, basta el vencimiento de un | cc_art_1365: En los contratos de ejecución continuada que no tengan plazo convencional o legal determinado, cualquiera de las partes puede ponerle fin mediante aviso previo remitido por la vía notarial con una anticipación no menor d\n[computar_vencimiento {\"naturaleza\": \"general\"}] vence 2026-12-16 (miércoles); reglas: art. 183 inc. 1: plazo por días hábiles, establecido por la ley o el acto; art. 183 inc. 4: excluye el día inicial e incluye el día del vencimiento; fundamento: cc_art_183\nRECHAZO DEL VALIDADOR: estado inválido: 'NO_APLICA'. Corrige la respuesta.\nRedacta la RESPUESTA FINAL usando solo las OBSERVACIONES. Devuelve solo un objeto JSON con estos cuatro campos:\n- \"estado\": \"RESPONDE\" o \"ABSTIENE\"\n- \"relacion\": \"REGLA_EXCEPCION\", \"CONTRADICCION\", \"COMPLEMENTARIAS\" o \"NO_APLICA\"\n- \"respuesta\": texto breve, nunca vacío\n- \"citas\": lista de identificadores cc_art_N tomados de las OBSERVACIONES; con \"RESPONDE\" lleva al menos uno\n\nEjemplo (artículo ilustrativo):\n{\"estado\": \"RESPONDE\", \"relacion\": \"NO_APLICA\", \"respuesta\": \"El contrato es el acuerdo de dos o más partes para crear, regular, modificar o extinguir una relación jurídica patrimonial.\", \"citas\": [\"cc_art_1351\"]}\n\nReglas: no escribas fechas, la fecha la calculó la herramienta; si la única base es un artículo NO VIGENTE, si una herramienta falló o si la evidencia no responde la pregunta, usa \"ABSTIENE\" y explica el motivo en \"respuesta\".\n"
+ ]
+}

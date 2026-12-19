@@ -202,6 +202,8 @@ def main() -> None:
             abl.append({"condicion": c, "S": frac(int(d.exito.sum()), len(d)), "C_tokens": round(C, 1),
                         "DeltaS": round(S - S0, 3), "DeltaC": round(C - C0, 1),
                         **{f"U(lambda={l})": round(S - l * C / C_REF, 3) for l in LAMBDAS},
+                        "recall_at_3": round(d.recall_at_3.mean(), 3),
+                        "evidencia_en_contexto": round(d.evidencia_en_contexto.mean(), 3),
                         "llm_calls": round(d.llm_calls.mean(), 2), "pares_reranker": round(d.pares_reranker.mean(), 1),
                         "latencia_mediana_s": round(d.latencia_s.median(), 1)})
         abl = pd.DataFrame(abl)
